@@ -1,8 +1,12 @@
-# Local secrets, never commit
-.env.local
+# ALLOWLIST: block everything by default, then allow only what's listed below.
+# This keeps videos, volunteer notes, secrets (.env.local, .mcp.json) and
+# everything else in this folder off GitHub unless added here on purpose.
+*
 
-# Connector config (may contain API keys)
-.mcp.json
+# ── Allowed ──────────────────────────────────────────────
+!.gitignore
+!index.html
 
-# macOS clutter
-.DS_Store
+# To allow more later, add a line per file:   !my-script.py
+# For a whole folder, add two lines:          !folder/
+#                                             !folder/**
