@@ -1,0 +1,8 @@
+# Local secrets, never commit
+.env.local
+
+# Connector config (may contain API keys)
+.mcp.json
+
+# macOS clutter
+.DS_Store
