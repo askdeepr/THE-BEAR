@@ -246,7 +246,15 @@
 
   <script>
     // ── CONFIG ──────────────────────────────────────────────────────────────
-    const PIN = '0000'; // change before sharing
+    // SHA-256 hash of the PIN (the PIN itself is not stored here).
+    // To change the PIN, run in Terminal:  printf '%s' NEWPIN | shasum -a 256
+    // and paste the result below.
+    const PIN_HASH = '7a2f77d66990586ab9e7b587f35732acef3c399700976be689dfe354123a2d14';
+
+    async function sha256(text) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
 
     const N8N_STATUS = 'https://n8n.srv2166902.hstgr.cloud/webhook/qr-status';
     const N8N_SWITCH = 'https://n8n.srv2166902.hstgr.cloud/webhook/qr-switch';
@@ -274,10 +282,10 @@
 
     // PIN
     const pinInput = document.getElementById('pin-input');
-    pinInput.addEventListener('input', () => {
+    pinInput.addEventListener('input', async () => {
       document.getElementById('pin-error').style.display = 'none';
       if (pinInput.value.length === 4) {
-        if (pinInput.value === PIN) {
+        if (await sha256(pinInput.value) === PIN_HASH) {
           document.getElementById('pin-screen').style.display = 'none';
           document.getElementById('main-screen').style.display = 'block';
           loadCurrentUrl();
