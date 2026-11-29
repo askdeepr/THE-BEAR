@@ -256,7 +256,7 @@
       {
         id: 'voting',
         label: 'Voting Form',
-        url: 'https://tally.so/r/o9GYZO', // update each month to new form ID (S12_04: PRESENT)
+        url: null, // filled at unlock from Notion: "Tally form link" of the Active show in BEAR SHOWS
       },
       {
         id: 'linktree',
@@ -319,7 +319,7 @@
       btn.id = `btn-${dest.id}`;
       btn.innerHTML = `
         <div class="label">${dest.label}</div>
-        <div class="url">${dest.url}</div>
+        <div class="url">${dest.url || 'Loading…'}</div>
         <div class="active-badge">● Currently active</div>
       `;
       btn.onclick = () => switchTo(dest);
@@ -328,6 +328,18 @@
 
     function showStatus(data) {
       activeUrl = (data && (data.qr_data || data.destination_url)) || null;
+
+      // Voting link comes from Notion (via n8n), so no redeploy is needed each month
+      const voting = DESTINATIONS.find(d => d.id === 'voting');
+      voting.url = (data && data.voting_url) || null;
+      const btn = document.getElementById('btn-voting');
+      btn.querySelector('.label').textContent =
+        data && data.show_name ? `Voting Form · ${data.show_name}` : 'Voting Form';
+      btn.querySelector('.url').textContent =
+        voting.url || 'Not set: add the Tally form link to the Active show in Notion';
+      btn.disabled = !voting.url;
+      btn.style.opacity = voting.url ? '' : '0.5';
+
       updateUI();
     }
 
@@ -335,11 +347,12 @@
       document.getElementById('current-url').textContent = activeUrl || 'Unknown';
       DESTINATIONS.forEach(dest => {
         const btn = document.getElementById(`btn-${dest.id}`);
-        btn.classList.toggle('active', dest.url === activeUrl);
+        btn.classList.toggle('active', !!dest.url && dest.url === activeUrl);
       });
     }
 
     async function switchTo(dest) {
+      if (!dest.url) return;
       const feedback = document.getElementById('feedback');
       feedback.className = '';
       feedback.innerHTML = '<span class="spinner"></span> Updating…';
