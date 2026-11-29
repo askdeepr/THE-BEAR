@@ -219,9 +219,9 @@
 
   <!-- PIN screen -->
   <div id="pin-screen">
-    <p>Enter PIN to continue</p>
-    <input id="pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
-    <div id="pin-error">Wrong PIN. Try again.</div>
+    <p>Enter passphrase and press Enter</p>
+    <input id="pin-input" type="password" placeholder="••••••••" autocomplete="current-password" enterkeyhint="go">
+    <div id="pin-error">Wrong passphrase. Try again.</div>
   </div>
 
   <!-- Main screen -->
@@ -246,15 +246,8 @@
 
   <script>
     // ── CONFIG ──────────────────────────────────────────────────────────────
-    // SHA-256 hash of the PIN (the PIN itself is not stored here).
-    // To change the PIN, run in Terminal:  printf '%s' NEWPIN | shasum -a 256
-    // and paste the result below.
-    const PIN_HASH = '7a2f77d66990586ab9e7b587f35732acef3c399700976be689dfe354123a2d14';
-
-    async function sha256(text) {
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-    }
+    // The passphrase is checked by n8n (Header Auth credential "QR Switcher PIN",
+    // header X-QR-PIN), not in this page. To change it, edit that credential in n8n.
 
     const N8N_STATUS = 'https://n8n.srv2166902.hstgr.cloud/webhook/qr-status';
     const N8N_SWITCH = 'https://n8n.srv2166902.hstgr.cloud/webhook/qr-switch';
@@ -279,24 +272,40 @@
     // ────────────────────────────────────────────────────────────────────────
 
     let activeUrl = null;
+    let pin = '';   // kept in memory only while unlocked
 
-    // PIN
+    // Passphrase: n8n answers 200 for the right one, 403 for anything else
     const pinInput = document.getElementById('pin-input');
-    pinInput.addEventListener('input', async () => {
-      document.getElementById('pin-error').style.display = 'none';
-      if (pinInput.value.length === 4) {
-        if (await sha256(pinInput.value) === PIN_HASH) {
-          document.getElementById('pin-screen').style.display = 'none';
-          document.getElementById('main-screen').style.display = 'block';
-          loadCurrentUrl();
-        } else {
-          document.getElementById('pin-error').style.display = 'block';
+    const pinError = document.getElementById('pin-error');
+    pinInput.addEventListener('input', () => { pinError.style.display = 'none'; });
+    pinInput.addEventListener('keydown', async (e) => {
+      if (e.key !== 'Enter' || !pinInput.value) return;
+      const candidate = pinInput.value;
+      pinInput.disabled = true;
+      try {
+        const res = await fetch(N8N_STATUS, { headers: { 'X-QR-PIN': candidate } });
+        if (res.status === 403 || res.status === 401) {
+          pinError.textContent = 'Wrong passphrase. Try again.';
+          pinError.style.display = 'block';
           pinInput.value = '';
+          return;
         }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        pin = candidate;
+        document.getElementById('pin-screen').style.display = 'none';
+        document.getElementById('main-screen').style.display = 'block';
+        showStatus(await res.json());
+      } catch (err) {
+        pinError.textContent = 'Could not reach the server. Check connection.';
+        pinError.style.display = 'block';
+      } finally {
+        pinInput.disabled = false;
+        pinInput.focus();
       }
     });
 
     function lock() {
+      pin = '';
       document.getElementById('pin-screen').style.display = 'flex';
       document.getElementById('main-screen').style.display = 'none';
       pinInput.value = '';
@@ -317,15 +326,9 @@
       container.appendChild(btn);
     });
 
-    async function loadCurrentUrl() {
-      try {
-        const res = await fetch(N8N_STATUS);
-        const data = await res.json();
-        activeUrl = data.qr_data || data.destination_url || null;
-        updateUI();
-      } catch (e) {
-        document.getElementById('current-url').textContent = 'Unable to load';
-      }
+    function showStatus(data) {
+      activeUrl = (data && (data.qr_data || data.destination_url)) || null;
+      updateUI();
     }
 
     function updateUI() {
@@ -344,10 +347,11 @@
       try {
         const res = await fetch(N8N_SWITCH, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'X-QR-PIN': pin },
           body: JSON.stringify({ url: dest.url }),
         });
 
+        if (res.status === 403 || res.status === 401) { lock(); return; }
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
         activeUrl = dest.url;
