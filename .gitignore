@@ -5,7 +5,7 @@
 
 # ── Allowed ──────────────────────────────────────────────
 !.gitignore
-!index.html
+!index.html          # QR switcher — live at askdeepr.github.io/THE-BEAR/
 
 # Style guides (self-contained HTML, images base64-embedded)
 !PROCESS/
