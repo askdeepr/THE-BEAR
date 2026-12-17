@@ -10,6 +10,7 @@
 # Style guides (self-contained HTML, images base64-embedded)
 !PROCESS/
 !PROCESS/Web/
+!PROCESS/Web/index.html
 !PROCESS/Web/style-guide-1-familiar.html
 !PROCESS/Web/style-guide-2-soul.html
 !PROCESS/Web/style-guide-3-stretch.html

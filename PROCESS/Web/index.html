@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE BEAR — Website Style Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #0F0F0D;
+  color: #E8E5E0;
+  font: 400 16px/1.6 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 3rem);
+}
+
+.header {
+  margin-bottom: 4rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(232,229,224,.12);
+}
+
+.header-label {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #17b9a8;
+  letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+}
+
+.header h1 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #E8E5E0;
+  margin: 0 0 1rem;
+}
+
+.header p {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: rgba(232,229,224,.55);
+  max-width: 52ch;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.directions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+  background: rgba(232,229,224,.08);
+  border: 1px solid rgba(232,229,224,.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.direction {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.75rem 2rem;
+  background: #161614;
+  text-decoration: none;
+  color: inherit;
+  transition: background .15s;
+}
+
+.direction:hover {
+  background: #1E1D1A;
+}
+
+.direction:hover .direction-arrow {
+  color: #17b9a8;
+  transform: translateX(3px);
+}
+
+.direction-num {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #888582;
+  letter-spacing: 0.04em;
+}
+
+.direction-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.direction-name {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #E8E5E0;
+  letter-spacing: -0.01em;
+}
+
+.direction-desc {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: #A09D99;
+  line-height: 1.5;
+}
+
+.direction-stack {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: #8E8B88;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.direction-arrow {
+  font-size: 1rem;
+  color: #6A6865;
+  transition: color .15s, transform .15s;
+}
+
+.footer {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(232,229,224,.08);
+}
+
+.footer p {
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: #7A7875;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+@media (max-width: 540px) {
+  .direction {
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+  }
+  .direction-num { display: none; }
+  .direction-stack { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="header">
+    <div class="header-label">THE BEAR — Internal</div>
+    <h1>Website style directions</h1>
+    <p>Four visual directions for the THE BEAR website redesign. Each explores a different personality — same brand, different register. For review and feedback.</p>
+  </header>
+
+  <div class="directions">
+
+    <a href="style-guide-1-familiar.html" class="direction">
+      <span class="direction-num">01</span>
+      <div class="direction-body">
+        <span class="direction-name">Familiar</span>
+        <span class="direction-desc">Light, warm, approachable. Closest to how THE BEAR looks today.</span>
+      </div>
+      <span class="direction-stack">Poppins + Roboto</span>
+      <span class="direction-arrow">→</span>
+    </a>
+
+    <a href="style-guide-2-soul.html" class="direction">
+      <span class="direction-num">02</span>
+      <div class="direction-body">
+        <span class="direction-name">Soul</span>
+        <span class="direction-desc">Dark, emotional, intimate. The feeling of being in the room.</span>
+      </div>
+      <span class="direction-stack">Poppins + Roboto</span>
+      <span class="direction-arrow">→</span>
+    </a>
+
+    <a href="style-guide-3-stretch.html" class="direction">
+      <span class="direction-num">03</span>
+      <div class="direction-body">
+        <span class="direction-name">Stretch</span>
+        <span class="direction-desc">Dark, editorial, poster-scale. Bold type as the primary visual.</span>
+      </div>
+      <span class="direction-stack">Poppins 900</span>
+      <span class="direction-arrow">→</span>
+    </a>
+
+    <a href="style-guide-4-human.html" class="direction">
+      <span class="direction-num">04</span>
+      <div class="direction-body">
+        <span class="direction-name">The Human</span>
+        <span class="direction-desc">Light, serif-led, built from audience words. Vulnerability as design.</span>
+      </div>
+      <span class="direction-stack">Playfair Display + Inter</span>
+      <span class="direction-arrow">→</span>
+    </a>
+
+  </div>
+
+  <footer class="footer">
+    <p>THE BEAR Website Redesign — Style Guide Review — December 2026 — Internal use only</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
