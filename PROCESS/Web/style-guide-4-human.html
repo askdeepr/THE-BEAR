@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE BEAR — Style Guide Direction 4: The Human</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white:   #FFFFFF;
+      --ink:     #0F0F0D;
+      --teal:    #17b9a8;
+      --tint:    #F0FAF9;
+      --mid:     #C8C5C0;
+      --light:   #ECEAE6;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Style guide shell ─────────────────────── */
+
+    .sg-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      border-bottom: 1px solid var(--light);
+    }
+
+    .sg-bar-id {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: #767370;
+      letter-spacing: 0.04em;
+    }
+
+    .sg-bar-teal {
+      width: 10px;
+      height: 10px;
+      background: var(--teal);
+      border-radius: 50%;
+    }
+
+    /* ─── Section rhythm ─────────────────────────── */
+
+    .sg-section {
+      padding: 5rem 2.5rem;
+      border-top: 1px solid var(--light);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .sg-section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: #767370;
+      margin-bottom: 2.5rem;
+    }
+
+    .sg-note {
+      font-size: 0.8rem;
+      color: #767370;
+      line-height: 1.75;
+      max-width: 54ch;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--light);
+    }
+
+    /* ─── HERO ───────────────────────────────────── */
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 58fr 42fr;
+      border-bottom: 1px solid var(--light);
+      overflow: hidden;
+    }
+
+    .hero-left {
+      padding: 7rem 4rem 7rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--light);
+    }
+
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(3.5rem, 7.5vw, 7rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-h1 span {
+      color: var(--ink);
+      opacity: 0.45;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: #6B6866;
+      max-width: 40ch;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-right {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 0;
+      position: relative;
+    }
+
+    .hero-icon {
+      width: 78%;
+      max-width: 320px;
+      height: auto;
+      display: block;
+      margin-bottom: -4px;
+    }
+
+    /* ─── Colour ──────────────────────────────────── */
+
+    .colour-row {
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chip-swatch {
+      width: 100px;
+      height: 100px;
+    }
+
+    .chip-info {
+      padding: 0.75rem 0.5rem 0.75rem 0;
+      width: 100px;
+    }
+
+    .chip-name {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .chip-hex {
+      font-size: 0.75rem;
+      color: #767370;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .chip-role {
+      font-size: 0.75rem;
+      color: #767370;
+      display: block;
+      line-height: 1.4;
+    }
+
+    /* ─── Typography ─────────────────────────────── */
+
+    .type-samples {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5rem;
+    }
+
+    .type-specimen {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 2rem;
+      align-items: start;
+      padding-bottom: 4.5rem;
+      border-bottom: 1px solid var(--light);
+    }
+
+    .type-specimen:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .type-desc {
+      padding-top: 0.4rem;
+    }
+
+    .type-desc-name {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .type-desc-spec {
+      font-size: 0.75rem;
+      color: #6B6866;
+      line-height: 1.6;
+    }
+
+    .t-display {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .t-display em { font-style: italic; }
+
+    .t-headline {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .t-headline em { font-style: italic; }
+
+    .t-subhead {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.65;
+      max-width: 50ch;
+    }
+
+    .t-body {
+      font-size: 1rem;
+      font-weight: 300;
+      color: #6B6866;
+      line-height: 1.85;
+      max-width: 58ch;
+    }
+
+    .t-caption {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: #6B6866;
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+    }
+
+    /* ─── Quote pause ────────────────────────────── */
+
+    .quote-pause {
+      background: var(--tint);
+      padding: 5rem 2.5rem;
+      border-top: 1px solid var(--light);
+      border-bottom: 1px solid var(--light);
+    }
+
+    .quote-pause-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .quote-pause-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-style: italic;
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      line-height: 1.35;
+      color: var(--ink);
+      max-width: 22ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .quote-pause-source {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: #767370;
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── Audience words ─────────────────────────── */
+
+    .words-field {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0;
+      line-height: 1;
+    }
+
+    .word-item {
+      font-family: 'Playfair Display', serif;
+      display: inline-block;
+      padding: 0 0.6rem 0 0;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .word-item.sz-xl { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; }
+    .word-item.sz-lg { font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 700; }
+    .word-item.sz-md { font-size: clamp(1rem, 2vw, 1.5rem); font-weight: 700; opacity: 0.6; }
+    .word-item.sz-sm { font-size: clamp(0.85rem, 1.5vw, 1.1rem); font-weight: 400; opacity: 0.55; }
+
+    /* ─── Buttons ────────────────────────────────── */
+
+    .btn-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: opacity 0.15s;
+      border: none;
+      padding: 0.9rem 2rem;
+    }
+
+    .btn:hover { opacity: 0.75; }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--ink);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--light);
+      padding: 0.85rem 2rem;
+    }
+
+    .btn-text {
+      background: transparent;
+      color: #6B6866;
+      border-bottom: 1px solid var(--light);
+      padding: 0 0 0.25rem;
+      border-radius: 0;
+    }
+
+    /* ─── Navigation ─────────────────────────────── */
+
+    .nav-preview {
+      border: 1px solid var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 2rem;
+      margin-top: 1rem;
+    }
+
+    .nav-logo-img { height: 38px; width: auto; }
+
+    .nav-links-preview {
+      display: flex;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .nav-links-preview a {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: #6B6866;
+      text-decoration: none;
+    }
+
+    .nav-links-preview a.nav-cta {
+      font-weight: 400;
+      color: var(--ink);
+      border-bottom: 1.5px solid var(--teal);
+      padding-bottom: 1px;
+    }
+
+    /* ─── Event list ─────────────────────────────── */
+
+    .event-list { margin-top: 1rem; }
+
+    .event-row {
+      display: grid;
+      grid-template-columns: 8rem 1fr auto;
+      align-items: baseline;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-top: 1px solid var(--light);
+    }
+
+    .event-row:last-child { border-bottom: 1px solid var(--light); }
+
+    .event-date {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: #6B6866;
+      letter-spacing: 0.03em;
+    }
+
+    .event-theme {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      letter-spacing: -0.01em;
+      color: #0d9589;
+    }
+
+    .event-cta {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: #0d9589;
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 1px solid transparent;
+    }
+
+    .event-cta:hover { border-bottom-color: #0d9589; }
+
+    /* ─── Icon showcase ──────────────────────────── */
+
+    .icon-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 4rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .icon-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .icon-cell-label {
+      font-size: 0.75rem;
+      color: #767370;
+      letter-spacing: 0.03em;
+    }
+
+    /* ─── Footer ─────────────────────────────────── */
+
+    .footer-preview {
+      background: var(--ink);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: end;
+      gap: 4rem;
+      padding: 5rem 2.5rem 4rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .footer-icon-wrap {
+      position: relative;
+    }
+
+    .footer-icon-wrap img {
+      height: 80px;
+      width: auto;
+      display: block;
+    }
+
+    .footer-statement {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #F5F2EE;
+    }
+
+    .footer-meta {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: rgba(245,242,238,0.65);
+      line-height: 1.9;
+      text-align: right;
+    }
+
+    /* ─── Closing ────────────────────────────────── */
+
+    .sg-closing {
+      padding: 2rem 2.5rem;
+      border-top: 1px solid var(--light);
+    }
+
+    .sg-closing p {
+      font-size: 0.75rem;
+      color: #6B6866;
+      letter-spacing: 0.03em;
+    }
+
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { padding: 2rem; justify-content: flex-start; border-right: none; }
+      .hero-icon { width: 50%; max-width: 180px; margin-bottom: 0; }
+      .type-specimen { grid-template-columns: 1fr; }
+      .footer-preview { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-meta { text-align: left; }
+      .quote-wall { grid-template-columns: 1fr; }
+      .event-row { grid-template-columns: 1fr; gap: 0.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+
+    /* ── Stats ───────────────────────────────── */
+    .bs4-wrap {
+      border-top: 1px solid var(--light);
+      padding-top: 2rem;
+    }
+    .bs4-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+    .bs4-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .bs4-title em { font-style: normal; color: #0d9589; }
+    .bs4-intro {
+      font-size: 1rem;
+      font-weight: 300;
+      color: #6B6866;
+      line-height: 1.7;
+    }
+    .bs4-list {
+      list-style: none;
+    }
+    .bs4-list li {
+      border-top: 1px solid var(--light);
+    }
+    .bs4-list li:last-child { border-bottom: 1px solid var(--light); }
+    .bs4-row {
+      display: grid;
+      grid-template-columns: 160px 1fr 1.5fr;
+      gap: 2rem;
+      align-items: center;
+      padding: 1.5rem 0;
+    }
+    .bs4-num {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: #0d9589;
+    }
+    .bs4-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .bs4-desc {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.85rem;
+      color: #6B6866;
+      line-height: 1.6;
+    }
+    @media (max-width: 600px) {
+      .bs4-head { grid-template-columns: 1fr; }
+      .bs4-row { grid-template-columns: 1fr; gap: 0.3rem; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Style guide bar -->
+  <div class="sg-bar">
+    <span class="sg-bar-id">THE BEAR — Style Guide Direction 4: The Human — December 2026</span>
+    <div class="sg-bar-teal"></div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <h1 class="hero-h1">You feel.<br><span>You feel</span><br>a lot.</h1>
+      <p class="hero-sub">Every month in Berlin, real people stand up and tell their true personal stories — no notes, no script, nothing between them and the room. You'll laugh, recognise yourself, and walk out carrying something.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary">Get tickets</button>
+        <button class="btn btn-text">What to expect</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img class="hero-icon" src="data:image/png" alt="THE BEAR">
+    </div>
+  </div>
+
+  <!-- Quote pause 1 -->
+  <div class="quote-pause">
+    <div class="quote-pause-inner">
+      <p class="quote-pause-text">My cheeks are hurting from laughing and my heart is warm from emotions.</p>
+      <span class="quote-pause-source">Audience member, September 2026</span>
+    </div>
+  </div>
+
+  <!-- Colour -->
+  <section class="sg-section">
+    <div class="sg-section-label">Colour</div>
+    <div class="colour-row">
+      <div class="chip">
+        <div class="chip-swatch" style="background:#FFFFFF; border:1px solid #ECEAE6;"></div>
+        <div class="chip-info">
+          <span class="chip-name">White</span>
+          <span class="chip-hex">#FFFFFF</span>
+          <span class="chip-role">Page field</span>
+        </div>
+      </div>
+      <div class="chip">
+        <div class="chip-swatch" style="background:#0F0F0D;"></div>
+        <div class="chip-info">
+          <span class="chip-name">Ink</span>
+          <span class="chip-hex">#0F0F0D</span>
+          <span class="chip-role">Text, fills</span>
+        </div>
+      </div>
+      <div class="chip">
+        <div class="chip-swatch" style="background:#17b9a8;"></div>
+        <div class="chip-info">
+          <span class="chip-name">Teal</span>
+          <span class="chip-hex">#17B9A8</span>
+          <span class="chip-role">One accent</span>
+        </div>
+      </div>
+      <div class="chip">
+        <div class="chip-swatch" style="background:#F0FAF9; border:1px solid #ECEAE6;"></div>
+        <div class="chip-info">
+          <span class="chip-name">Tint</span>
+          <span class="chip-hex">#F0FAF9</span>
+          <span class="chip-role">Quote surfaces</span>
+        </div>
+      </div>
+      <div class="chip">
+        <div class="chip-swatch" style="background:#C8C5C0;"></div>
+        <div class="chip-info">
+          <span class="chip-name">Mid</span>
+          <span class="chip-hex">#C8C5C0</span>
+          <span class="chip-role">Secondary text,<br>borders</span>
+        </div>
+      </div>
+    </div>
+    <p class="sg-note">Teal appears once per viewport — on the icon in the hero, or on a single CTA. Never on both simultaneously. The white field keeps the icon's colour uncontested.</p>
+  </section>
+
+  <!-- Typography -->
+  <section class="sg-section">
+    <div class="sg-section-label">Typography</div>
+    <div class="type-samples">
+
+      <div class="type-specimen">
+        <div class="type-desc">
+          <span class="type-desc-name">Display</span>
+          <span class="type-desc-spec">Playfair Display<br>Black 900<br>Italic available<br>−0.02em tracking</span>
+        </div>
+        <div class="t-display">You feel.<br><em>You feel</em><br>a lot.</div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-desc">
+          <span class="type-desc-name">Headline</span>
+          <span class="type-desc-spec">Playfair Display<br>Bold 700<br>Italic for<br>emphasis</span>
+        </div>
+        <div class="t-headline">Prepare to laugh.<br>Prepare to cry.<br><em>Prepare for both.</em></div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-desc">
+          <span class="type-desc-name">Subhead</span>
+          <span class="type-desc-spec">Inter<br>Regular 400<br>1.65 line-height</span>
+        </div>
+        <div class="t-subhead">Every month in Berlin, real people tell true personal stories on stage — without notes, without scripts.</div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-desc">
+          <span class="type-desc-name">Body</span>
+          <span class="type-desc-spec">Inter<br>Light 300<br>1.85 line-height<br>Secondary colour</span>
+        </div>
+        <div class="t-body">You enter as a stranger. After an evening of true, personal stories you leave feeling more connected to your fellow human beings — through the simple act of listening.</div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-desc">
+          <span class="type-desc-name">Caption</span>
+          <span class="type-desc-spec">Inter<br>Regular 400<br>Mid colour</span>
+        </div>
+        <div class="t-caption">Saturday 5 December, 7 pm. Theatre Pool, Boxhagenerstr 18, Berlin. €18 suggested donation.</div>
+      </div>
+
+    </div>
+    <p class="sg-note">Playfair Display carries the emotional register — the serif weight signals the human, vulnerable quality of the work. Inter handles everything functional. The contrast between them is the whole visual system. Use teal on a Playfair word or phrase where the rhythm demands emphasis, not as decoration.</p>
+  </section>
+
+  <!-- Audience words -->
+  <section class="sg-section">
+    <div class="sg-section-label">What the audience said — verbatim, used as headlines</div>
+    <div class="words-field">
+      <span class="word-item sz-xl">Moving.</span>
+      <span class="word-item sz-xl">Human.</span>
+      <span class="word-item sz-lg">Heartwarming.</span>
+      <span class="word-item sz-lg">Connection.</span>
+      <span class="word-item sz-md">Touching.</span>
+      <span class="word-item sz-lg">Magic.</span>
+      <span class="word-item sz-sm">Vulnerable.</span>
+      <span class="word-item sz-md">Beautiful.</span>
+      <span class="word-item sz-xl">Emotional.</span>
+      <span class="word-item sz-sm">Intimate.</span>
+      <span class="word-item sz-md">Powerful.</span>
+      <span class="word-item sz-lg">Inspiring.</span>
+      <span class="word-item sz-sm">Courageous.</span>
+      <span class="word-item sz-md">Unmissable.</span>
+      <span class="word-item sz-sm">Raw.</span>
+      <span class="word-item sz-lg">Wonderful.</span>
+      <span class="word-item sz-sm">Soul food.</span>
+      <span class="word-item sz-md">Brilliant.</span>
+      <span class="word-item sz-xl">Humanity.</span>
+    </div>
+    <p class="sg-note">These are the verbatim words audience members typed at the end of a show. Scale reflects frequency. Use them directly as headlines — not paraphrased, not polished. They are the brief.</p>
+  </section>
+
+  <!-- Stats -->
+  <section class="sg-section">
+    <div class="sg-section-label">By the numbers</div>
+    <div class="bs4-wrap">
+      <header class="bs4-head">
+        <h2 class="bs4-title">What we're<br><em>up to</em></h2>
+        <p class="bs4-intro">True stories, told live, since 2015.</p>
+      </header>
+      <ul class="bs4-list">
+        <li><div class="bs4-row">
+          <span class="bs4-num" data-count="1000" data-suffix="+">0</span>
+          <span class="bs4-label">True stories told</span>
+          <span class="bs4-desc">Real people, first-person, no notes.</span>
+        </div></li>
+        <li><div class="bs4-row">
+          <span class="bs4-num" data-count="100" data-suffix="+">0</span>
+          <span class="bs4-label">Shows in Berlin</span>
+          <span class="bs4-desc">Monthly open-stage since 2015.</span>
+        </div></li>
+        <li><div class="bs4-row">
+          <span class="bs4-num" data-count="11" data-suffix="+">0</span>
+          <span class="bs4-label">Years on stage</span>
+          <span class="bs4-desc">Berlin's longest-running storytelling show.</span>
+        </div></li>
+        <li><div class="bs4-row">
+          <span class="bs4-num" data-count="30" data-suffix="+">0</span>
+          <span class="bs4-label">Volunteers</span>
+          <span class="bs4-desc">The crew behind every show.</span>
+        </div></li>
+      </ul>
+    </div>
+    <p class="sg-note">Numbers in Playfair Display 900 teal — the same serif register as the headlines. The teal on "up to" in the section title mirrors the display type system. Count-up triggers on scroll.</p>
+  </section>
+
+  <!-- Quote pause 2 -->
+  <div class="quote-pause">
+    <div class="quote-pause-inner">
+      <p class="quote-pause-text">We're not alone in this.</p>
+      <span class="quote-pause-source">Audience member, May 2026</span>
+    </div>
+  </div>
+
+  <!-- The Icon -->
+  <section class="sg-section">
+    <div class="sg-section-label">The icon</div>
+    <div class="icon-row">
+      <div class="icon-cell">
+        <img src="data:image/png" alt="THE BEAR" style="height:220px;">
+        <span class="icon-cell-label">Hero — 200–300px</span>
+      </div>
+      <div class="icon-cell">
+        <img src="data:image/png" alt="THE BEAR" style="height:100px;">
+        <span class="icon-cell-label">Section anchor — 80–120px</span>
+      </div>
+      <div class="icon-cell">
+        <img src="data:image/png" alt="THE BEAR" style="height:52px;">
+        <span class="icon-cell-label">Footer — 48–64px</span>
+      </div>
+      <div class="icon-cell">
+        <div style="background:var(--ink);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:center;">
+          <img src="data:image/png" alt="THE BEAR" style="height:80px;">
+        </div>
+        <span class="icon-cell-label">On dark surface</span>
+      </div>
+    </div>
+    <p class="sg-note">The icon is treated as a presence in the room rather than a logo on a page. In the hero it stands at the right edge, cropped at the bottom of the viewport — grounded, not floating. Never recoloured. Never paired with the full wordmark logo in the same section. Never smaller than 48px.</p>
+  </section>
+
+  <!-- Buttons -->
+  <section class="sg-section">
+    <div class="sg-section-label">Buttons</div>
+    <div class="btn-row">
+      <button class="btn btn-primary">Get tickets</button>
+      <button class="btn btn-secondary">What to expect</button>
+      <button class="btn btn-text">Tell your story</button>
+    </div>
+    <p class="sg-note">Primary action in teal — the one move per screen that keeps the show alive. Secondary with a light border. Text link for soft secondary actions. No rounded corners; no shadows. If a teal CTA is visible, the icon should not also be teal in the same viewport — one teal element at a time.</p>
+  </section>
+
+  <!-- Navigation -->
+  <section class="sg-section">
+    <div class="sg-section-label">Navigation</div>
+    <div class="nav-preview">
+      <img class="nav-logo-img" src="data:image/png" alt="THE BEAR">
+      <div class="nav-links-preview">
+        <a href="#">Shows</a>
+        <a href="#">Tell a story</a>
+        <a href="#">Volunteer</a>
+        <a href="#">About</a>
+        <a href="#" class="nav-cta">Tickets</a>
+      </div>
+    </div>
+    <p class="sg-note">Logo left. Inter Light for all nav links — quiet, not assertive. The single teal underline on "Tickets" is the only action signal. No tagline in the nav; no icon in the nav. The full logo is enough.</p>
+  </section>
+
+  <!-- Events -->
+  <section class="sg-section">
+    <div class="sg-section-label">Event listing</div>
+    <div class="event-list">
+      <div class="event-row">
+        <span class="event-date">5 Dec 2026</span>
+        <span class="event-theme">Present</span>
+        <a class="event-cta" href="#">Get tickets</a>
+      </div>
+      <div class="event-row">
+        <span class="event-date">21 Jan 2027</span>
+        <span class="event-theme">Best Friend Forever</span>
+        <a class="event-cta" href="#">Get tickets</a>
+      </div>
+      <div class="event-row">
+        <span class="event-date">Coming up</span>
+        <span class="event-theme" style="color:#767370;">More stories</span>
+        <a class="event-cta" href="#" style="color:#6B6866;">Notify me</a>
+      </div>
+    </div>
+    <p class="sg-note">The theme name in Playfair teal is the entire emotional proposition of the evening. Everything else — date, CTA — stays in a quieter register. The theme carries the weight without additional decoration.</p>
+  </section>
+
+  <!-- Quote pause 3 -->
+  <div class="quote-pause">
+    <div class="quote-pause-inner">
+      <p class="quote-pause-text">People have such great stories to tell — only if we sit to listen.</p>
+      <span class="quote-pause-source">Audience member, October 2026</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-preview">
+    <div class="footer-icon-wrap">
+      <img src="data:image/png" alt="THE BEAR">
+    </div>
+    <div class="footer-statement">True stories.<br>Told live.<br>Berlin.</div>
+    <div class="footer-meta">
+      hello@thebear-storytelling.de<br>
+      thebear-storytelling.de<br><br>
+      Shows<br>
+      Volunteer<br>
+      About<br><br>
+      © THE BEAR e.V.
+    </div>
+  </div>
+
+  <div class="sg-closing">
+    <p>THE BEAR Style Guide — Direction 4: The Human — v0.2 — December 2026 — Playfair Display + Inter — Internal use</p>
+  </div>
+
+<script>
+(function () {
+  var nums = document.querySelectorAll('.bs4-num');
+  function render(el, v) {
+    var s = el.getAttribute('data-suffix') || '';
+    el.textContent = Math.round(v).toLocaleString('en-US') + s;
+  }
+  function countUp(el, delay) {
+    var target = parseFloat(el.getAttribute('data-count')) || 0;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return render(el, target);
+    var duration = 1800, start = null;
+    setTimeout(function () {
+      requestAnimationFrame(function step(t) {
+        if (!start) start = t;
+        var p = Math.min((t - start) / duration, 1);
+        render(el, target * (1 - Math.pow(1 - p, 4)));
+        if (p < 1) requestAnimationFrame(step);
+      });
+    }, delay);
+  }
+  nums.forEach(function (el) { render(el, 0); });
+  var seen = false;
+  var io = new IntersectionObserver(function (entries) {
+    if (seen || !entries[0].isIntersecting) return;
+    seen = true;
+    nums.forEach(function (el, i) { countUp(el, i * 120); });
+  }, { threshold: 0.25 });
+  var wrap = document.querySelector('.bs4-wrap');
+  if (wrap) io.observe(wrap);
+})();
+</script>
+<script>
+(function () {
+  var nums = document.querySelectorAll('.bs4-num');
+  function render(el, v) {
+    var s = el.getAttribute('data-suffix') || '';
+    el.textContent = Math.round(v).toLocaleString('en-US') + s;
+  }
+  function countUp(el, delay) {
+    var target = parseFloat(el.getAttribute('data-count')) || 0;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return render(el, target);
+    var duration = 1800, start = null;
+    setTimeout(function () {
+      requestAnimationFrame(function step(t) {
+        if (!start) start = t;
+        var p = Math.min((t - start) / duration, 1);
+        render(el, target * (1 - Math.pow(1 - p, 4)));
+        if (p < 1) requestAnimationFrame(step);
+      });
+    }, delay);
+  }
+  nums.forEach(function (el) { render(el, 0); });
+  var seen = false;
+  var io = new IntersectionObserver(function (entries) {
+    if (seen || !entries[0].isIntersecting) return;
+    seen = true;
+    nums.forEach(function (el, i) { countUp(el, i * 120); });
+  }, { threshold: 0.25 });
+  var wrap = document.querySelector('.bs4-wrap');
+  if (wrap) io.observe(wrap);
+})();
+</script>
+</body>
+</html>

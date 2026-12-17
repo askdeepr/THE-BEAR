@@ -7,6 +7,15 @@
 !.gitignore
 !index.html
 
+# Style guides (self-contained HTML, images base64-embedded)
+!PROCESS/
+!PROCESS/Web/
+!PROCESS/Web/style-guide-1-familiar.html
+!PROCESS/Web/style-guide-2-soul.html
+!PROCESS/Web/style-guide-3-stretch.html
+!PROCESS/Web/style-guide-4-human.html
+!PROCESS/Web/style-guide-5-stage.html
+
 # To allow more later, add a line per file:   !my-script.py
 # For a whole folder, add two lines:          !folder/
 #                                             !folder/**

@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE BEAR — Style Guide Direction 2: The Soul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,500;0,700;0,800;1,300&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:       #17b9a8;
+      --deep:       #131614;
+      --dark:       #1A1D1C;
+      --surface:    #222625;
+      --surface-2:  #2A2F2E;
+      --white:      #F5F2EE;
+      --muted:      #7A8582;
+      --amber:      #C4824A;   /* atmosphere only — photography warmth cue, not a UI colour */
+
+      --space-1:    0.5rem;
+      --space-2:    1rem;
+      --space-3:    1.75rem;
+      --space-4:    3rem;
+      --space-5:    5rem;
+      --space-6:    8rem;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--deep);
+      color: var(--white);
+      font-family: 'Roboto', sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Layout ──────────────────────────── */
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 var(--space-3);
+    }
+
+    .section {
+      padding: var(--space-5) 0;
+      border-top: 1px solid var(--surface);
+    }
+
+    .section:first-child { border-top: none; }
+
+    .label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 0.03em;
+      color: var(--teal);
+      margin-bottom: var(--space-3);
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      max-width: 58ch;
+      margin-top: var(--space-2);
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    /* ── Opening ─────────────────────────── */
+
+    .opening {
+      padding: var(--space-6) 0 var(--space-5);
+    }
+
+    .opening-direction {
+      font-size: 0.7rem;
+      font-weight: 500;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 0.03em;
+      color: var(--teal);
+      margin-bottom: var(--space-2);
+    }
+
+    .opening-title {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      margin-bottom: var(--space-3);
+    }
+
+    .opening-title em {
+      font-style: normal;
+      color: var(--teal);
+    }
+
+    .opening-pull {
+      font-size: 1.1rem;
+      font-weight: 300;
+      font-family: 'Poppins', sans-serif;
+      font-style: italic;
+      color: rgba(245,242,238,0.7);
+      max-width: 52ch;
+      line-height: 1.75;
+      border-left: 2px solid var(--teal);
+      padding-left: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .opening-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ── Colour ──────────────────────────── */
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+    }
+
+    .swatch { overflow: hidden; }
+
+    .swatch-block { height: 72px; }
+
+    .swatch-meta {
+      padding: 0.6rem var(--space-2);
+      background: var(--surface);
+    }
+
+    .swatch-meta strong {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .swatch-meta span {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-family: inherit;
+      opacity: 0.75;
+    }
+
+    .atmosphere-note {
+      background: var(--surface);
+      border-left: 3px solid var(--amber);
+      padding: var(--space-2) var(--space-3);
+      margin-top: var(--space-2);
+    }
+
+    .atmosphere-note strong {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--amber);
+      letter-spacing: 0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .atmosphere-note p {
+      font-size: 0.82rem;
+      color: rgba(245,242,238,0.72);
+      line-height: 1.6;
+    }
+
+    /* ── Typography ──────────────────────── */
+
+    .type-samples { margin-top: var(--space-3); }
+
+    .type-row {
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--surface);
+    }
+
+    .type-row:last-child { border-bottom: none; }
+
+    .type-meta {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+
+    .type-meta span {
+      font-family: inherit;
+      color: var(--muted);
+      opacity: 0.65;
+      margin-left: 0.5rem;
+    }
+
+    .t-display {
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+    }
+
+    .t-headline {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .t-quote {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 300;
+      font-family: 'Poppins', sans-serif;
+      font-style: italic;
+      line-height: 1.55;
+      color: rgba(245,242,238,0.85);
+    }
+
+    .t-quote::before { content: '\201C'; color: var(--teal); }
+    .t-quote::after  { content: '\201D'; color: var(--teal); }
+
+    .t-body {
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.8;
+      color: rgba(245,242,238,0.8);
+      max-width: 58ch;
+    }
+
+    .t-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .t-teal { color: var(--teal); }
+
+    /* ── Buttons ─────────────────────────── */
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+      margin-top: var(--space-3);
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1;
+      padding: 0.85rem 1.75rem;
+      border-radius: 2px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      letter-spacing: 0.01em;
+      transition: opacity 0.15s, background 0.15s;
+    }
+
+    .btn-primary { background: var(--teal); color: var(--deep); }
+    .btn-primary:hover { opacity: 0.88; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(245,242,238,0.25);
+    }
+    .btn-outline:hover { border-color: var(--white); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--teal);
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    /* ── Event Card ──────────────────────── */
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-3);
+      margin-top: var(--space-3);
+    }
+
+    .event-card {
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-card-img {
+      height: 180px;
+      background: var(--surface-2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .event-card-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Warm dark flat — the candlelit room */
+      background: var(--surface-2);
+    }
+
+    .event-card-img-placeholder span {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .event-card-body {
+      padding: var(--space-3);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-card-feeling {
+      font-size: 0.72rem;
+      font-weight: 500;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 0.02em;
+      color: var(--teal);
+      margin-bottom: var(--space-1);
+    }
+
+    .event-card-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .event-card-blurb {
+      font-size: 0.82rem;
+      color: rgba(245,242,238,0.6);
+      line-height: 1.6;
+      margin-bottom: var(--space-2);
+      flex: 1;
+    }
+
+    .event-card-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: var(--space-2);
+    }
+
+    /* ── Hero Preview ────────────────────── */
+
+    .preview {
+      background: var(--dark);
+      overflow: hidden;
+      margin-top: var(--space-3);
+    }
+
+    .preview-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-2) var(--space-3);
+      border-bottom: 1px solid rgba(245,242,238,0.06);
+    }
+
+    .preview-nav-logo img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    .preview-nav-links {
+      display: flex;
+      gap: var(--space-3);
+    }
+
+    .preview-nav-links a {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .preview-hero {
+      padding: var(--space-5) var(--space-3) var(--space-4);
+      max-width: 680px;
+    }
+
+    .preview-hero-opening {
+      font-size: 0.8rem;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(245,242,238,0.55);
+      margin-bottom: var(--space-3);
+      max-width: 48ch;
+      line-height: 1.7;
+    }
+
+    .preview-hero-opening em {
+      font-style: normal;
+      color: var(--teal);
+    }
+
+    .preview-hero-h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-3);
+    }
+
+    .preview-hero-sub {
+      font-size: 0.95rem;
+      color: rgba(245,242,238,0.6);
+      max-width: 48ch;
+      line-height: 1.75;
+      margin-bottom: var(--space-4);
+      font-weight: 300;
+    }
+
+    .preview-hero-actions {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .preview-next-show {
+      padding: var(--space-2) var(--space-3);
+      background: var(--surface);
+      border-top: 1px solid rgba(245,242,238,0.05);
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      gap: var(--space-2);
+      align-items: center;
+    }
+
+    .preview-next-show strong {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .preview-next-show .dot {
+      color: var(--teal);
+    }
+
+    /* ── Voice ───────────────────────────── */
+
+    .voice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+      margin-top: var(--space-3);
+    }
+
+    .voice-col {
+      padding: var(--space-3);
+      background: var(--surface);
+    }
+
+    .voice-col h4 {
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-bottom: var(--space-2);
+    }
+
+    .voice-col.yes h4 { color: var(--teal); }
+    .voice-col.no h4  { color: #C06060; }
+
+    .voice-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .voice-col li {
+      font-size: 0.85rem;
+      color: rgba(245,242,238,0.72);
+      padding-left: 1.4rem;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .voice-col li::before {
+      content: attr(data-m);
+      position: absolute;
+      left: 0;
+    }
+
+    /* ── Quotes strip ────────────────────── */
+
+    .quotes-strip {
+      margin-top: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .quote-item {
+      padding: var(--space-2) var(--space-3);
+      background: var(--surface);
+      border-left: 2px solid var(--teal);
+      font-size: 0.9rem;
+      font-style: italic;
+      color: rgba(245,242,238,0.75);
+      line-height: 1.6;
+    }
+
+    /* ── Footer ──────────────────────────── */
+
+    .footer {
+      padding: var(--space-4) 0 var(--space-6);
+      border-top: 1px solid var(--surface);
+      margin-top: var(--space-4);
+    }
+
+    .footer p {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .footer p span { color: var(--teal); }
+
+    /* ── Responsive ──────────────────────── */
+
+    @media (max-width: 600px) {
+      .voice-grid { grid-template-columns: 1fr; }
+      .preview-nav-links { display: none; }
+      .opening-title { font-size: 2.4rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+    }
+/* ── Stats demo ─────────────────────────── */
+    .bs2-wrap {
+      background: var(--surface);
+      padding: 3rem 2rem;
+    }
+    .bs2-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+    .bs2-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+    .bs2-intro {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .bs2-list {
+      list-style: none;
+      border-top: 1px solid var(--surface-2);
+    }
+    .bs2-list li {
+      border-bottom: 1px solid var(--surface-2);
+    }
+    .bs2-row {
+      display: grid;
+      grid-template-columns: 160px 1fr 1.5fr;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.25rem 0.5rem;
+    }
+    .bs2-num {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--teal);
+    }
+    .bs2-label {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--white);
+    }
+    .bs2-desc {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    @media (max-width: 600px) {
+      .bs2-head { grid-template-columns: 1fr; }
+      .bs2-row { grid-template-columns: 1fr; gap: 0.3rem; }
+    }
+
+  </style>
+
+<script>
+(function () {
+  var nums = document.querySelectorAll('.bs2-num');
+  function render(el, v) {
+    var s = el.getAttribute('data-suffix') || '';
+    el.textContent = Math.round(v).toLocaleString('en-US') + s;
+  }
+  function countUp(el, delay) {
+    var target = parseFloat(el.getAttribute('data-count')) || 0;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return render(el, target);
+    var duration = 1800, start = null;
+    setTimeout(function () {
+      requestAnimationFrame(function step(t) {
+        if (!start) start = t;
+        var p = Math.min((t - start) / duration, 1);
+        render(el, target * (1 - Math.pow(1 - p, 4)));
+        if (p < 1) requestAnimationFrame(step);
+      });
+    }, delay);
+  }
+  nums.forEach(function (el) { render(el, 0); });
+  var seen = false;
+  var io = new IntersectionObserver(function (entries) {
+    if (seen || !entries[0].isIntersecting) return;
+    seen = true;
+    nums.forEach(function (el, i) { countUp(el, i * 120); });
+  }, { threshold: 0.25 });
+  var wrap = document.querySelector('.bs2-wrap');
+  if (wrap) io.observe(wrap);
+})();
+</script>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Opening -->
+  <div class="opening">
+    <div class="opening-direction">THE BEAR — Style Guide, Direction 2</div>
+    <h1 class="opening-title">The<br><em>Soul</em></h1>
+    <p class="opening-pull">
+      "There hasn't been one evening where people didn't walk out feeling this sense of connection — because we just spent an evening listening to each other."
+      <br><br>— Dyane Neiman, Founder
+    </p>
+    <p class="opening-meta">Built from the inside out. From emotional truth, not visual rules.</p>
+  </div>
+
+  <!-- Character -->
+  <section class="section">
+    <div class="label">Character — the brief in one word</div>
+
+    <div style="margin-top:var(--space-3);display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-2);">
+
+      <div style="padding:var(--space-3);background:var(--surface);text-align:center;">
+        <div style="font-size:0.65rem;letter-spacing:0.03em;color:var(--muted);margin-bottom:var(--space-2);">Epic Llama</div>
+        <div style="font-size:1.5rem;font-weight:800;color:rgba(245,242,238,0.3);">Funny</div>
+      </div>
+
+      <div style="padding:var(--space-3);background:var(--surface);text-align:center;border:1px solid var(--teal);position:relative;">
+        <div style="font-size:0.65rem;letter-spacing:0.03em;color:var(--teal);margin-bottom:var(--space-2);">THE BEAR</div>
+        <div style="font-size:1.5rem;font-weight:800;color:var(--white);">Emotional</div>
+        <div style="font-size:0.72rem;color:rgba(245,242,238,0.5);margin-top:var(--space-1);line-height:1.5;">Community · International<br>Connection · Vulnerability</div>
+      </div>
+
+      <div style="padding:var(--space-3);background:var(--surface);text-align:center;">
+        <div style="font-size:0.65rem;letter-spacing:0.03em;color:var(--muted);margin-bottom:var(--space-2);">Filter Stories</div>
+        <div style="font-size:1.5rem;font-weight:800;color:rgba(245,242,238,0.3);">Serious</div>
+      </div>
+
+    </div>
+
+    <p class="note" style="margin-top:var(--space-3);">Every design and copy decision runs through this filter: does it feel <em>emotional</em>? Not funny. Not serious. Not clever. Emotional — the feeling of being in a room full of strangers who suddenly feel less like strangers.</p>
+  </section>
+
+  <!-- Colour -->
+  <section class="section">
+    <div class="label">Colour</div>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="swatch-block" style="background:#17b9a8;"></div>
+        <div class="swatch-meta"><strong>Teal</strong><span>#17b9a8</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#131614;"></div>
+        <div class="swatch-meta"><strong>Deep</strong><span>#131614</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#1A1D1C;"></div>
+        <div class="swatch-meta"><strong>Dark</strong><span>#1A1D1C</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#222625;"></div>
+        <div class="swatch-meta"><strong>Surface</strong><span>#222625</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#F5F2EE; border: 1px solid #333;"></div>
+        <div class="swatch-meta"><strong>White</strong><span>#F5F2EE</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#7A8582;"></div>
+        <div class="swatch-meta"><strong>Muted</strong><span>#7A8582</span></div>
+      </div>
+    </div>
+
+    <div class="atmosphere-note">
+      <strong>Atmosphere note — photography warmth</strong>
+      <p>THE BEAR happens in real rooms with real light. When selecting or treating photos, lean into warm ambient tones — the amber of a stage lamp, the glow on faces in a dark room. This warmth lives in the photography layer only. It is not a UI colour. It signals: something human is happening here.</p>
+    </div>
+
+    <p class="note">Teal is the only accent in the interface. Use it once per unit — not to decorate, but to signal. The dark field isn't cold: it's the room before the lights go up.</p>
+  </section>
+
+  <!-- Logo & Icon -->
+  <section class="section">
+    <div class="label">Logo &amp; Icon</div>
+    <div style="display:flex;align-items:flex-start;gap:3rem;flex-wrap:wrap;margin-top:1.5rem;">
+      <div>
+        <p style="font-size:0.65rem;color:var(--muted);font-family:'Roboto',sans-serif;margin-bottom:0.75rem;letter-spacing:0.02em;">Full logo — dark background</p>
+        <div style="background:var(--surface);padding:1.5rem 2rem;display:inline-block;">
+          <img src="data:image/png" alt="THE BEAR logo" style="height:60px;width:auto;display:block;">
+        </div>
+      </div>
+      <div>
+        <p style="font-size:0.65rem;color:var(--muted);font-family:'Roboto',sans-serif;margin-bottom:0.75rem;letter-spacing:0.02em;">JustBär icon — teal (primary graphic)</p>
+        <div style="background:var(--surface);padding:1.25rem 1.75rem;display:inline-flex;gap:2rem;align-items:center;">
+          <img src="data:image/png" alt="THE BEAR icon teal" style="height:80px;width:auto;display:block;">
+        </div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:1.5rem;">JustBär is the primary graphic. On dark backgrounds, use the teal icon. The full logo (teal bubble, charcoal letters) is for the navigation header. Never recolour or stretch either asset.</p>
+  </section>
+
+  <!-- Typography -->
+  <section class="section">
+    <div class="label">Typography — Poppins (headlines + quotes) · Roboto (body)</div>
+    <div class="type-samples">
+
+      <div class="type-row">
+        <div class="type-meta">Display <span>Poppins ExtraBold 800 · −0.025em · all caps for themes</span></div>
+        <div class="t-display">PRESENT</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">Headline <span>Poppins Bold 700 · −0.015em</span></div>
+        <div class="t-headline">True stories,<br>told live.</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">Audience quote <span>Poppins Light 300 · italic · let it breathe</span></div>
+        <div class="t-quote">My cheeks are hurting from laughing and my heart is warm from emotions.</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">Body <span>Roboto Regular 400 · 1.8 leading · 58ch max</span></div>
+        <div class="t-body">Every month, real people tell true, personal, first-person stories on stage — without notes, without phones. You'll see hands shaking. You'll hear things you recognise. You'll walk out feeling less alone.</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">Caption / meta <span>Roboto Regular 400 · muted</span></div>
+        <div class="t-caption">Saturday 5 December · 7 pm · Theatre Pool, Boxhagenerstr 18, Berlin</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">Teal accent <span>Poppins Medium 500</span></div>
+        <div class="t-body t-teal" style="font-family:'Poppins',sans-serif;font-weight:500;">Come tonight →</div>
+      </div>
+
+    </div>
+    <p class="note">Poppins carries the emotional weight — the big moments, the theme names, the quotes. Roboto grounds everything else — readable, warm, trustworthy. Same system as the live site and BRAND.md. Alice (the old Squarespace font) is retired.</p>
+  </section>
+
+  <!-- Buttons -->
+  <section class="section">
+    <div class="label">Buttons</div>
+    <div class="buttons">
+      <button class="btn btn-primary">Come tonight</button>
+      <button class="btn btn-outline">Tell your story</button>
+      <button class="btn btn-ghost">What to expect</button>
+    </div>
+    <p class="note">Warm, inviting copy. One primary action per page — an invitation, not a command. Ghost links for gentle guidance. No icons on buttons.</p>
+  </section>
+
+  <!-- Stats -->
+  <section class="section">
+    <div class="label">Stats block — animated count-up</div>
+    <div class="bs2-wrap">
+      <header class="bs2-head">
+        <h2 class="bs2-title">What we're<br>up to</h2>
+        <p class="bs2-intro">True stories, told live, since 2015.</p>
+      </header>
+      <ul class="bs2-list">
+        <li><div class="bs2-row">
+          <span class="bs2-num" data-count="1000" data-suffix="+">0</span>
+          <span class="bs2-label">True stories told</span>
+          <span class="bs2-desc">Real people, first-person, no notes.</span>
+        </div></li>
+        <li><div class="bs2-row">
+          <span class="bs2-num" data-count="100" data-suffix="+">0</span>
+          <span class="bs2-label">Shows in Berlin</span>
+          <span class="bs2-desc">Monthly open-stage since 2015.</span>
+        </div></li>
+        <li><div class="bs2-row">
+          <span class="bs2-num" data-count="11" data-suffix="+">0</span>
+          <span class="bs2-label">Years on stage</span>
+          <span class="bs2-desc">Berlin's longest-running storytelling show.</span>
+        </div></li>
+        <li><div class="bs2-row">
+          <span class="bs2-num" data-count="30" data-suffix="+">0</span>
+          <span class="bs2-label">Volunteers</span>
+          <span class="bs2-desc">The crew behind every show.</span>
+        </div></li>
+      </ul>
+    </div>
+    <p class="note">Numbers in Poppins ExtraBold teal. Labels and descriptions in Roboto. Count-up triggers on scroll into view. Dark surface treatment — the numbers glow against the deep background.</p>
+  </section>
+
+  <!-- Event Card -->
+  <section class="section">
+    <div class="label">Event Card — lead with feeling, not logistics</div>
+    <div class="cards">
+
+      <div class="event-card">
+        <div class="event-card-img">
+          <div class="event-card-img-placeholder"><span>show photo</span></div>
+        </div>
+        <div class="event-card-body">
+          <div class="event-card-feeling">Next show · Berlin</div>
+          <div class="event-card-title">PRESENT</div>
+          <div class="event-card-blurb">What does it mean to be here, right now? Eight strangers will step up and tell you.</div>
+          <div class="event-card-meta">Saturday 5 December · 7 pm · Theatre Pool</div>
+          <button class="btn btn-primary" style="font-size:0.8rem;padding:0.65rem 1.3rem;">Come tonight</button>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-card-img">
+          <div class="event-card-img-placeholder"><span>show photo</span></div>
+        </div>
+        <div class="event-card-body">
+          <div class="event-card-feeling">Coming up · Berlin</div>
+          <div class="event-card-title">BFFs: Best Friend Forever</div>
+          <div class="event-card-blurb">The stories behind the friendships that shaped us. Expect laughter, honesty, and probably a few tears.</div>
+          <div class="event-card-meta">Thursday 21 January 2027 · Theatre Pool</div>
+          <button class="btn btn-outline" style="font-size:0.8rem;padding:0.65rem 1.3rem;">Tickets soon</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Homepage Hero Preview -->
+  <section class="section">
+    <div class="label">Homepage hero — feel the invitation before you read the information</div>
+    <div class="preview">
+      <div class="preview-nav">
+        <div class="preview-nav-logo"><img src="data:image/png" alt="THE BEAR"></div>
+        <div class="preview-nav-links">
+          <a href="#">Shows</a>
+          <a href="#">Tell a story</a>
+          <a href="#">Volunteer</a>
+          <a href="#">About</a>
+        </div>
+      </div>
+      <div class="preview-hero" style="display:flex;align-items:center;gap:2rem;">
+        <div style="flex:1;">
+        <p class="preview-hero-opening">
+          "These evenings create a space where strangers can connect through the simple act of <em>listening.</em>"
+        </p>
+        <div class="preview-hero-h1">You feel.<br>You feel a lot.</div>
+        <p class="preview-hero-sub">Every month in Berlin, real people tell true personal stories on stage — without notes, without scripts. Just honest, human moments. You'll laugh. You'll recognise yourself. You'll walk out changed.</p>
+        <div class="preview-hero-actions">
+          <button class="btn btn-primary">Come to December's show</button>
+          <button class="btn btn-ghost">What to expect</button>
+        </div>
+        </div>
+        <div style="flex-shrink:0;opacity:0.85;">
+          <img src="data:image/png" alt="" style="height:140px;width:auto;display:block;">
+        </div>
+      </div>
+      <div class="preview-next-show">
+        <strong>PRESENT</strong>
+        <span class="dot">·</span>
+        <span>Saturday 5 December · 7 pm</span>
+        <span class="dot">·</span>
+        <span>Theatre Pool, Berlin</span>
+        <span class="dot">·</span>
+        <span>€18 suggested donation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Audience Voice -->
+  <section class="section">
+    <div class="label">Tone of voice — from the people who were there</div>
+    <p style="font-size:0.85rem;color:rgba(245,242,238,0.6);max-width:52ch;margin-bottom:var(--space-3);line-height:1.7;">These are real responses from THE BEAR audience, word for word. This is the voice the site should earn — not describe.</p>
+    <div class="quotes-strip">
+      <div class="quote-item">"Prepare to laugh or cry or both."</div>
+      <div class="quote-item">"Emotionally complete."</div>
+      <div class="quote-item">"We're not alone in this."</div>
+      <div class="quote-item">"The shortest distance between two people is a story."</div>
+      <div class="quote-item">"Like a tide, I was moved with every story. And like the stars, I connected."</div>
+      <div class="quote-item">"Mush deeper and real than I expected."</div>
+      <div class="quote-item">"Weirdly nice crowd experience for an introvert."</div>
+      <div class="quote-item">"Better than Netflix."</div>
+    </div>
+
+    <div class="voice-grid" style="margin-top:var(--space-3);">
+      <div class="voice-col yes">
+        <h3>Write like this</h3>
+        <ul>
+          <li data-m="✓">Lead with feeling, follow with logistics</li>
+          <li data-m="✓">Invite, don't announce: "Come tonight" not "Tickets available"</li>
+          <li data-m="✓">Short. Then space. Then the next short thing.</li>
+          <li data-m="✓">Honest over polished: "hands shaking" is good copy</li>
+          <li data-m="✓">"Audience favourite" — never "winner"</li>
+          <li data-m="✓">Quote real people, with nothing added</li>
+        </ul>
+      </div>
+      <div class="voice-col no">
+        <h3>Avoid this</h3>
+        <ul>
+          <li data-m="✗">Promotional adjectives (amazing, incredible, unmissable)</li>
+          <li data-m="✗">Bold inside sentences</li>
+          <li data-m="✗">Competition language</li>
+          <li data-m="✗">Describing the emotion instead of creating it</li>
+          <li data-m="✗">Emojis outside social posts</li>
+          <li data-m="✗">Copy that could be on any other event site</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>THE BEAR Style Guide — Direction 2: The Soul — December 2026 — <span>thebear-storytelling.de</span></p>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE BEAR — Style Guide Direction 1: The Familiar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:       #17b9a8;
+      --charcoal:   #3b4241;
+      --white:      #ffffff;
+      --off-white:  #f7f6f4;
+      --light-grey: #ebebeb;
+      --muted:      #888880;
+      --text:       #3b4241;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--white);
+      color: var(--text);
+      font-family: 'Roboto', sans-serif;
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Layout ──────────────────────────────── */
+
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section {
+      padding: 5rem 0;
+      border-top: 1px solid var(--light-grey);
+    }
+
+    .section:first-child { border-top: none; }
+
+    .label {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1.5rem;
+    }
+
+    .note {
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      max-width: 60ch;
+      line-height: 1.65;
+    }
+
+    /* ── Opening ─────────────────────────────── */
+
+    .opening {
+      padding: 5rem 0 4rem;
+    }
+
+    .opening-direction {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1.25rem;
+    }
+
+    .opening-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--charcoal);
+      margin-bottom: 1.5rem;
+    }
+
+    .opening-note {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 56ch;
+      line-height: 1.7;
+      border-left: 2px solid var(--teal);
+      padding-left: 1.25rem;
+    }
+
+    /* ── Colour ──────────────────────────────── */
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .swatch {
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--light-grey);
+    }
+
+    .swatch-block { height: 72px; }
+
+    .swatch-meta {
+      padding: 0.6rem 0.75rem;
+      background: var(--off-white);
+    }
+
+    .swatch-meta strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    .swatch-meta span {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: 'Courier New', monospace;
+    }
+
+    /* ── Typography ──────────────────────────── */
+
+    .type-samples { margin-top: 1.5rem; }
+
+    .type-row {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--light-grey);
+      display: flex;
+      align-items: baseline;
+      gap: 2.5rem;
+    }
+
+    .type-row:last-child { border-bottom: none; }
+
+    .type-meta {
+      flex-shrink: 0;
+      width: 200px;
+    }
+
+    .type-meta strong {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .type-meta span {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-family: 'Courier New', monospace;
+      line-height: 1.6;
+    }
+
+    .type-meta .transitioning {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--teal);
+      margin-top: 0.25rem;
+    }
+
+    .t-display {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--charcoal);
+    }
+
+    .t-headline {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--charcoal);
+    }
+
+    .t-subhead {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--charcoal);
+    }
+
+    .t-body {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--text);
+      max-width: 58ch;
+    }
+
+    .t-caption {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .t-teal {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--teal);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ── Buttons ─────────────────────────────── */
+
+    .buttons {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1;
+      padding: 0.8rem 1.75rem;
+      border-radius: 2px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.15s ease, background 0.15s ease;
+      letter-spacing: 0.02em;
+    }
+
+    .btn:hover { opacity: 0.85; }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--teal);
+      border: 1.5px solid var(--teal);
+    }
+
+    .btn-outline:hover {
+      background: var(--teal);
+      color: var(--white);
+      opacity: 1;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--charcoal);
+      padding-left: 0;
+      padding-right: 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ── Navigation ──────────────────────────── */
+
+    .nav-preview {
+      margin-top: 1.5rem;
+      background: var(--white);
+      border: 1px solid var(--light-grey);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--light-grey);
+    }
+
+    .nav-logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-tagline {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--teal); }
+
+    .nav-links .nav-cta {
+      background: var(--teal);
+      color: var(--white);
+      padding: 0.45rem 1rem;
+      border-radius: 2px;
+      font-size: 0.78rem;
+    }
+
+    .nav-links .nav-cta:hover { opacity: 0.85; color: var(--white); }
+
+    /* ── Hero ────────────────────────────────── */
+
+    .hero-preview {
+      background: var(--off-white);
+      padding: 3rem 2rem;
+      position: relative;
+    }
+
+    .hero-img-placeholder {
+      background: #d4d0cb;
+      height: 220px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-bottom: 1.5rem;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .hero-caption {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 800;
+      color: var(--charcoal);
+      line-height: 1.25;
+      max-width: 22ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-sub {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 50ch;
+      line-height: 1.7;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── Stats ───────────────────────────────── */
+
+    .stats-block {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: var(--off-white);
+      border-radius: 3px;
+    }
+
+    .stat-number {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--teal);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* ── Event listing ───────────────────────── */
+
+    .event-listing {
+      margin-top: 1.5rem;
+    }
+
+    .event-season-header {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--teal);
+      margin-bottom: 0;
+    }
+
+    .event-row {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--light-grey);
+    }
+
+    .event-date {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      flex-shrink: 0;
+      width: 100px;
+    }
+
+    .event-theme {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      flex: 1;
+    }
+
+    .event-venue {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* ── Voice ───────────────────────────────── */
+
+    .voice-grid {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .voice-col {
+      padding: 1.5rem;
+      background: var(--off-white);
+      border-radius: 3px;
+    }
+
+    .voice-col h4 {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .voice-col.yes h4 { color: var(--teal); }
+    .voice-col.no h4  { color: #c06060; }
+
+    .voice-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .voice-col li {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text);
+      padding-left: 1.4rem;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .voice-col li::before {
+      content: attr(data-m);
+      position: absolute;
+      left: 0;
+    }
+
+    /* ── Footer ──────────────────────────────── */
+
+    .footer {
+      padding: 3rem 0 5rem;
+      border-top: 1px solid var(--light-grey);
+      margin-top: 3rem;
+    }
+
+    .footer p {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .footer p span { color: var(--teal); }
+
+    /* ── Responsive ──────────────────────────── */
+
+    @media (max-width: 600px) {
+      .type-row { flex-direction: column; gap: 0.5rem; }
+      .type-meta { width: auto; }
+      .voice-grid { grid-template-columns: 1fr; }
+      .stats-block { grid-template-columns: 1fr; }
+      .nav-tagline { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+    }
+
+    /* ── Stats demo ─────────────────────────── */
+    .bs1-wrap {
+      background: var(--off-white);
+      padding: 3rem 2rem;
+      border: 1px solid var(--light-grey);
+    }
+    .bs1-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+    .bs1-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--charcoal);
+    }
+    .bs1-intro {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .bs1-list {
+      list-style: none;
+      border-top: 1px solid var(--light-grey);
+    }
+    .bs1-list li {
+      border-bottom: 1px solid var(--light-grey);
+    }
+    .bs1-row {
+      display: grid;
+      grid-template-columns: 160px 1fr 1.5fr;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.25rem 0.5rem;
+    }
+    .bs1-num {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--teal);
+    }
+    .bs1-label {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--charcoal);
+    }
+    .bs1-desc {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    @media (max-width: 600px) {
+      .bs1-head { grid-template-columns: 1fr; }
+      .bs1-row { grid-template-columns: 1fr; gap: 0.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Opening -->
+  <div class="opening">
+    <div class="opening-direction">THE BEAR · Style Guide · Direction 1</div>
+    <h1 class="opening-title">The Familiar</h1>
+    <p class="opening-note">This is what thebear-storytelling.de looks like today — light background, Roboto body, Alice headings. The only transition: <strong>Alice → Poppins ExtraBold</strong>. Same layout logic, same colour, same voice. Someone who knows the current site looks at this and says "yes, that's us."</p>
+  </div>
+
+  <!-- Colour -->
+  <section class="section">
+    <div class="label">Colour</div>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="swatch-block" style="background:#17b9a8;"></div>
+        <div class="swatch-meta"><strong>Teal</strong><span>#17b9a8</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#3b4241;"></div>
+        <div class="swatch-meta"><strong>Charcoal</strong><span>#3b4241</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#ffffff; border:1px solid #ddd;"></div>
+        <div class="swatch-meta"><strong>White</strong><span>#ffffff</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#f7f6f4;"></div>
+        <div class="swatch-meta"><strong>Off-white</strong><span>#f7f6f4</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#ebebeb;"></div>
+        <div class="swatch-meta"><strong>Light grey</strong><span>#ebebeb</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#888880;"></div>
+        <div class="swatch-meta"><strong>Muted</strong><span>#888880</span></div>
+      </div>
+    </div>
+    <p class="note">Light field, dark text. Teal is the only accent — appears on CTAs, links, season headers, and stat numbers. Never used decoratively.</p>
+  </section>
+
+  <!-- Logo & Icon -->
+  <section class="section">
+    <div class="label">Logo &amp; Icon</div>
+    <div style="display:flex;align-items:flex-start;gap:3rem;flex-wrap:wrap;margin-top:1.5rem;">
+      <div>
+        <p style="font-size:0.72rem;color:var(--muted);font-family:'Roboto',sans-serif;margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.08em;">Full logo — light background</p>
+        <div style="background:var(--white);border:1px solid var(--light-grey);border-radius:4px;padding:1.5rem 2rem;display:inline-block;">
+          <img src="data:image/png" alt="THE BEAR logo" style="height:60px;width:auto;display:block;">
+        </div>
+      </div>
+      <div>
+        <p style="font-size:0.72rem;color:var(--muted);font-family:'Roboto',sans-serif;margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.08em;">JustBär icon — teal (primary graphic)</p>
+        <div style="background:var(--white);border:1px solid var(--light-grey);border-radius:4px;padding:1rem 1.5rem;display:inline-flex;gap:2rem;align-items:center;">
+          <img src="data:image/png" alt="THE BEAR icon teal" style="height:72px;width:auto;display:block;">
+          <img src="data:image/png" alt="THE BEAR icon black" style="height:72px;width:auto;display:block;">
+        </div>
+      </div>
+    </div>
+    <p class="note">JustBär is the primary graphic — the full standing bear. Use the teal version on light backgrounds. The black version for single-colour print. Never stretch or recolour the icon.</p>
+  </section>
+
+  <!-- Typography -->
+  <section class="section">
+    <div class="label">Typography — Poppins (headlines) · Roboto (body)</div>
+    <div class="type-samples">
+
+      <div class="type-row">
+        <div class="type-meta">
+          <strong>Display</strong>
+          <span>Poppins ExtraBold 800</span>
+          <span class="transitioning">← replacing Alice on headings</span>
+        </div>
+        <div class="t-display">True Stories.</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">
+          <strong>Headline</strong>
+          <span>Poppins ExtraBold 800</span>
+          <span class="transitioning">← replacing Alice</span>
+        </div>
+        <div class="t-headline">You've got a story,<br>we've got a stage.</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">
+          <strong>Subheading</strong>
+          <span>Poppins Medium 500</span>
+        </div>
+        <div class="t-subhead">What is THE BEAR? True Stories. Real People. Told Live.</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">
+          <strong>Body</strong>
+          <span>Roboto Regular 400 · 1.7</span>
+        </div>
+        <div class="t-body">You enter the theater as a stranger and after an evening of true, personal stories at THE BEAR, you leave somehow feeling more connected to your fellow human beings. Through the simple act of listening.</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">
+          <strong>Caption / meta</strong>
+          <span>Roboto Regular 400 · muted</span>
+        </div>
+        <div class="t-caption">Thu 19 Nov · FALL · Theatre Pool, Boxhagenerstr 18, Berlin</div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">
+          <strong>Label / tag</strong>
+          <span>Roboto Medium 500 · teal · caps</span>
+        </div>
+        <div class="t-teal">Season 12 · Coming Up</div>
+      </div>
+
+    </div>
+    <p class="note">Alice (Typekit) is used on the current Squarespace site for headings. It is replaced by Poppins ExtraBold on the new site — same visual weight, same serif-to-sans personality shift, but consistent with the poster and social brand. Roboto stays throughout for body text.</p>
+  </section>
+
+  <!-- Buttons -->
+  <section class="section">
+    <div class="label">Buttons</div>
+    <div class="buttons">
+      <button class="btn btn-primary">Upcoming Events</button>
+      <button class="btn btn-outline">Dare to do THE BEAR!</button>
+      <button class="btn btn-ghost">Read more about our history</button>
+    </div>
+    <p class="note">Primary (teal fill) for the main CTA. Outline (teal border) for secondary actions. Ghost (underline) for in-text navigation links. One primary action per section.</p>
+  </section>
+
+  <!-- Navigation -->
+  <section class="section">
+    <div class="label">Navigation — current site structure</div>
+    <div class="nav-preview">
+      <div class="nav-bar">
+        <div>
+          <div class="nav-logo"><img src="data:image/png" alt="THE BEAR"></div>
+        </div>
+        <div class="nav-links">
+          <a href="#">Events</a>
+          <a href="#">Volunteer</a>
+          <a href="#">Showcase</a>
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+          <a href="#" class="nav-cta">Tickets</a>
+          <a href="#" class="nav-cta" style="background:transparent;color:var(--teal);border:1.5px solid var(--teal);">Donate</a>
+        </div>
+      </div>
+      <div style="padding:0.75rem 1.5rem;background:var(--off-white);">
+        <p style="font-size:0.72rem;color:var(--muted);font-family:'Roboto',sans-serif;">Events dropdown: Join the Community · The 100th Show · Eve of the Champs · past shows<br>About Us dropdown: Purpose · History · "Audience Said" · The Team</p>
+      </div>
+    </div>
+    <p class="note">Logo left with tagline beneath. Nav links in Roboto Medium. Tickets and Donate as prominent secondary CTAs top-right. Dropdown menus for Events and About Us.</p>
+  </section>
+
+  <!-- Hero -->
+  <section class="section">
+    <div class="label">Hero — homepage</div>
+    <div class="nav-preview">
+      <div class="hero-preview">
+        <div class="hero-img-placeholder">full-bleed show photo</div>
+        <div style="text-align:center;margin-top:-1.5rem;margin-bottom:0.5rem;">
+          <img src="data:image/png" alt="THE BEAR icon" style="height:80px;width:auto;opacity:0.92;">
+        </div>
+        <div class="hero-caption">You've got a story, we've got a stage.</div>
+        <p class="hero-sub">Come get your monthly dose of humanity and hope. Expect laughter. Expect tears. Expect to feel less alone.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary">Upcoming Events</button>
+          <button class="btn btn-outline">What is THE BEAR?</button>
+        </div>
+      </div>
+    </div>
+    <p class="note">Full-bleed photo with caption overlaid or below. Hero copy from the live site — direct and human. Two CTAs: primary to events, secondary to about/what-to-expect.</p>
+  </section>
+
+  <!-- Stats -->
+  <section class="section">
+    <div class="label">Stats block — animated count-up</div>
+    <div class="stats-demo" style="margin-top:1.5rem;">
+      <div class="bs1-wrap">
+        <header class="bs1-head">
+          <h2 class="bs1-title">What we're<br>up to</h2>
+          <p class="bs1-intro">True stories, told live, since 2015.</p>
+        </header>
+        <ul class="bs1-list">
+          <li><div class="bs1-row">
+            <span class="bs1-num" data-count="1000" data-suffix="+">0</span>
+            <span class="bs1-label">True stories told</span>
+            <span class="bs1-desc">Real people, first-person, no notes.</span>
+          </div></li>
+          <li><div class="bs1-row">
+            <span class="bs1-num" data-count="100" data-suffix="+">0</span>
+            <span class="bs1-label">Shows in Berlin</span>
+            <span class="bs1-desc">Monthly open-stage since 2015.</span>
+          </div></li>
+          <li><div class="bs1-row">
+            <span class="bs1-num" data-count="11" data-suffix="+">0</span>
+            <span class="bs1-label">Years on stage</span>
+            <span class="bs1-desc">Berlin's longest-running storytelling show.</span>
+          </div></li>
+          <li><div class="bs1-row">
+            <span class="bs1-num" data-count="30" data-suffix="+">0</span>
+            <span class="bs1-label">Volunteers</span>
+            <span class="bs1-desc">The crew behind every show.</span>
+          </div></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Numbers in Poppins ExtraBold teal. Labels in Roboto medium. Descriptions in Roboto muted. Count-up animation triggers on scroll into view.</p>
+  </section>
+
+  <!-- Event listing -->
+  <section class="section">
+    <div class="label">Event listing</div>
+    <div class="event-listing">
+      <div class="event-season-header">Season 12 · Coming Up</div>
+      <div class="event-row">
+        <div class="event-date">Thu 19 Nov</div>
+        <div class="event-theme">FALL</div>
+        <div class="event-venue">Theatre Pool</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date">Sat 5 Dec</div>
+        <div class="event-theme">PRESENT</div>
+        <div class="event-venue">Theatre Pool</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date">Thu 21 Jan</div>
+        <div class="event-theme">BFFs: Best Friend Forever</div>
+        <div class="event-venue">Theatre Pool</div>
+      </div>
+    </div>
+    <p class="note">Season header in teal small-caps with a teal 2px underline. Rows: date · theme · venue. Theme in Poppins Bold. Date and venue in Roboto muted.</p>
+  </section>
+
+  <!-- Voice -->
+  <section class="section">
+    <div class="label">Voice — copy rules</div>
+    <div class="voice-grid">
+      <div class="voice-col yes">
+        <h3>Write like this</h3>
+        <ul>
+          <li data-m="✓">Warm, plain, human — always</li>
+          <li data-m="✓"><strong>THE BEAR</strong> — always all caps in copy</li>
+          <li data-m="✓">"Audience favourite" — never "winner"</li>
+          <li data-m="✓">Short paragraphs, real language</li>
+          <li data-m="✓">Active: "Tell your story" not "Stories can be submitted"</li>
+          <li data-m="✓">Specific: date, time, venue, price</li>
+        </ul>
+      </div>
+      <div class="voice-col no">
+        <h3>Avoid this</h3>
+        <ul>
+          <li data-m="✗">"The bEAR" or "the BEAR" — retire mixed-case styling</li>
+          <li data-m="✗">Bold inside sentences</li>
+          <li data-m="✗">Promotional adjectives (amazing, incredible)</li>
+          <li data-m="✗">Competition language (winner, champion)</li>
+          <li data-m="✗">Emojis outside social posts</li>
+          <li data-m="✗">Copy that could be on any other event site</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">The current site uses "The bEAR" and "THE bEAR" inconsistently throughout. The new site standardises to <strong>THE BEAR</strong> everywhere in copy. The logo file is the logo — copy rules are separate.</p>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>THE BEAR Style Guide · Direction 1: The Familiar · v0.1 · December 2026 · Internal use · <span>thebear-storytelling.de</span></p>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var nums = document.querySelectorAll('.bs1-num');
+  function render(el, v) {
+    var s = el.getAttribute('data-suffix') || '';
+    el.textContent = Math.round(v).toLocaleString('en-US') + s;
+  }
+  function countUp(el, delay) {
+    var target = parseFloat(el.getAttribute('data-count')) || 0;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return render(el, target);
+    var duration = 1800, start = null;
+    setTimeout(function () {
+      requestAnimationFrame(function step(t) {
+        if (!start) start = t;
+        var p = Math.min((t - start) / duration, 1);
+        render(el, target * (1 - Math.pow(1 - p, 4)));
+        if (p < 1) requestAnimationFrame(step);
+      });
+    }, delay);
+  }
+  nums.forEach(function (el) { render(el, 0); });
+  var seen = false;
+  var io = new IntersectionObserver(function (entries) {
+    if (seen || !entries[0].isIntersecting) return;
+    seen = true;
+    nums.forEach(function (el, i) { countUp(el, i * 120); });
+  }, { threshold: 0.25 });
+  var wrap = document.querySelector('.bs1-wrap');
+  if (wrap) io.observe(wrap);
+})();
+</script>
+
+</body>
+</html>
