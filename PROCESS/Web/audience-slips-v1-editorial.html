@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE BEAR — What the audience said</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800;900&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:       #17b9a8;
+      --teal-dim:   rgba(0,169,170,0.12);
+      --teal-mid:   rgba(0,169,170,0.35);
+      --deep:       #0D0F0E;
+      --surface:    #161918;
+      --surface-2:  #1E2220;
+      --white:      #FFFFFF;
+      --off-white:  #E8E4DF;
+      --muted:      #6B7470;
+      --space-1:    0.5rem;
+      --space-2:    1rem;
+      --space-3:    2rem;
+      --space-4:    3.5rem;
+      --space-5:    6rem;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background: var(--deep);
+      color: var(--white);
+      font-family: 'Roboto', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 var(--space-3);
+    }
+
+    /* ── Page header ── */
+
+    .page-header {
+      padding: var(--space-5) 0 var(--space-4);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ignore-value overused-font roboto — Roboto is a deliberate Stretch style guide token, not a default grab */
+    /* ignore-value: hero-eyebrow-chip — intentional editorial layout element, not SaaS hero pattern */
+    .page-header .eyebrow {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: var(--space-2);
+    }
+
+    .page-header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .page-header h1 .accent {
+      color: var(--teal);
+    }
+
+    .page-header .subtitle {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: var(--space-2);
+      max-width: 48ch;
+      line-height: 1.65;
+    }
+
+    /* ── Show section ── */
+
+    .show-section {
+      padding: var(--space-5) 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: opacity 0.4s ease;
+    }
+
+    .show-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-inner {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    /* ── Left column ── */
+
+    .section-left {
+      position: sticky;
+      top: var(--space-4);
+    }
+
+    .section-label {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: var(--space-2);
+      transition: opacity 0.4s ease;
+    }
+
+    .section-question {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: rgba(255,255,255,0.18);
+      transition: color 0.5s ease;
+    }
+
+    .section-desc {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: var(--space-2);
+      max-width: 38ch;
+      line-height: 1.6;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .show-section.is-active .section-question {
+      color: var(--white);
+    }
+
+    .show-section.is-active .section-desc {
+      opacity: 1;
+    }
+
+    /* ── Right column — card scatter ── */
+
+    .section-right {
+      position: relative;
+      min-height: 480px;
+    }
+
+    .cards-scatter {
+      position: relative;
+      width: 100%;
+      height: 480px;
+    }
+
+    .slip-card {
+      position: absolute;
+      width: 68%;
+      border: 6px solid var(--white);
+      border-radius: 3px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.4);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+
+    .slip-card:hover {
+      box-shadow: 0 16px 48px rgba(0,0,0,0.75), 0 4px 16px rgba(0,0,0,0.5);
+      z-index: 10 !important;
+    }
+
+    /* Scatter positions for 3 cards */
+    .slip-card:nth-child(1) {
+      top: 20px;
+      left: 0;
+      transform: rotate(-6deg);
+      z-index: 1;
+    }
+    .slip-card:nth-child(2) {
+      top: 60px;
+      left: 20%;
+      transform: rotate(3deg);
+      z-index: 2;
+    }
+    .slip-card:nth-child(3) {
+      top: 110px;
+      left: 8%;
+      transform: rotate(-2deg);
+      z-index: 3;
+    }
+    .slip-card:nth-child(4) {
+      top: 170px;
+      left: 28%;
+      transform: rotate(5deg);
+      z-index: 2;
+    }
+
+    .show-section:not(.is-active) .slip-card {
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .show-section.is-active .slip-card {
+      opacity: 1;
+    }
+
+    .card-placeholder {
+      background: var(--surface-2);
+      border-top: 3px solid var(--teal);
+      padding: var(--space-2) var(--space-2) var(--space-2);
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .card-q {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      line-height: 1.4;
+    }
+
+    .card-a {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--off-white);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .card-coming-soon {
+      background: var(--surface);
+      border-top: 3px solid var(--teal-mid);
+      padding: var(--space-2);
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      text-align: center;
+    }
+
+    .card-coming-soon .cs-label {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .card-coming-soon .cs-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* ── Footer ── */
+    .page-footer {
+      padding: var(--space-4) 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+
+    .page-footer p {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .page-footer strong {
+      color: var(--teal);
+      font-weight: 500;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 680px) {
+      .section-inner {
+        grid-template-columns: 1fr;
+        gap: var(--space-3);
+      }
+
+      .section-left {
+        position: static;
+      }
+
+      .cards-scatter {
+        height: 360px;
+      }
+
+      .slip-card {
+        width: 55%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <!-- Page header -->
+    <header class="page-header">
+      <p class="eyebrow">THE BEAR · Berlin · True Stories Told Live</p>
+      <h1>What the audience said<span class="accent">.</span></h1>
+      <p class="subtitle">Every show, we ask the room one question. These are their answers — written on slips of paper, read aloud, and kept forever.</p>
+    </header>
+
+    <!-- S12_02 Against All Odds -->
+    <section class="show-section" data-show="S12_02">
+      <div class="section-inner">
+        <div class="section-left">
+          <p class="section-label">S12_02 · Oct 2026 · Berlin</p>
+          <h2 class="section-question">Tell us about something you did that everyone told you not to.</h2>
+          <p class="section-desc">Against All Odds — the night people did the impossible, the reckless, the quietly brave thing.</p>
+        </div>
+        <div class="section-right">
+          <div class="cards-scatter">
+            <div class="slip-card">
+              <div class="card-placeholder">
+                <p class="card-q">Against All Odds</p>
+                <p class="card-a">"I went to Brazil. Everyone told me it was dangerous, crime is everywhere, don't go. It was the most vivid, intense, alive experience of my life."</p>
+              </div>
+            </div>
+            <div class="slip-card">
+              <div class="card-placeholder">
+                <p class="card-q">Against All Odds</p>
+                <p class="card-a">"Moved to Germany from Nigeria to follow a career in opera. Family, friends, everyone said I was crazy. I've now performed at five European opera houses."</p>
+              </div>
+            </div>
+            <div class="slip-card">
+              <div class="card-placeholder">
+                <p class="card-q">Against All Odds</p>
+                <p class="card-a">"I married my husband after knowing him for 3 weeks. My mom cried. My friends staged an intervention. We just celebrated our 11th anniversary."</p>
+              </div>
+            </div>
+            <div class="slip-card">
+              <div class="card-placeholder">
+                <p class="card-q">Against All Odds</p>
+                <p class="card-a">"Quit my stable job at 42 to open a pottery studio. Everyone—including me—thought I was having a midlife crisis. First year was terrifying. Second year I had a waiting list."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S12_03 FALL -->
+    <section class="show-section" data-show="S12_03">
+      <div class="section-inner">
+        <div class="section-left">
+          <p class="section-label">S12_03 · Nov 2026 · Berlin</p>
+          <h2 class="section-question">Tell us about a time you fell — for someone, for something, or flat on your face.</h2>
+          <p class="section-desc">FALL — gravity in every form. Stumbles, surrenders, and the ones we chose to fall into.</p>
+        </div>
+        <div class="section-right">
+          <div class="cards-scatter">
+            <div class="slip-card">
+              <div class="card-placeholder">
+                <p class="card-q">FALL</p>
+                <p class="card-a">"I literally fell off a cliff into the sea, trying to impress a girl on a hike in Corsica. Survived obviously. She helped me out of the water. We've been together six years."</p>
+              </div>
+            </div>
+            <div class="slip-card">
+              <div class="card-placeholder">
+                <p class="card-q">FALL</p>
+                <p class="card-a">"I was running to catch my U-Bahn. Full speed, briefcase, coffee, the works. Slipped on the stairs, landed on a man reading a newspaper. He said, in perfect English, 'Next one is in four minutes.' I took it as life advice."</p>
+              </div>
+            </div>
+            <div class="slip-card">
+              <div class="card-placeholder">
+                <p class="card-q">FALL</p>
+                <p class="card-a">"Fell for a city. Came to Berlin for one weekend in 2019. Cancelled my return flight on day two. Still here."</p>
+              </div>
+            </div>
+            <div class="slip-card">
+              <div class="card-placeholder">
+                <p class="card-q">FALL</p>
+                <p class="card-a">"I fell in love with someone who was leaving. We both knew it had an end date. Everyone says don't do it. We did it anyway. Honestly? Worth every bit of the goodbye."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S12_04 PRESENT -->
+    <section class="show-section" data-show="S12_04">
+      <div class="section-inner">
+        <div class="section-left">
+          <p class="section-label">S12_04 · Dec 2026 · Berlin</p>
+          <h2 class="section-question">Tell us about a gift that meant far more than it cost.</h2>
+          <p class="section-desc">PRESENT — the things we give and receive that money can't quite explain.</p>
+        </div>
+        <div class="section-right">
+          <div class="cards-scatter">
+            <div class="slip-card">
+              <div class="card-coming-soon">
+                <p class="cs-label">PRESENT · Dec 2026</p>
+                <p class="cs-text">Answers coming soon</p>
+              </div>
+            </div>
+            <div class="slip-card">
+              <div class="card-coming-soon">
+                <p class="cs-label">PRESENT · Dec 2026</p>
+                <p class="cs-text">Answers coming soon</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <p><strong>THE BEAR</strong> · true stories told live · Berlin &amp; Hamburg</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // IntersectionObserver: activate section when it enters the viewport
+    const sections = document.querySelectorAll('.show-section');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Deactivate all, then activate this one
+          sections.forEach(s => s.classList.remove('is-active'));
+          entry.target.classList.add('is-active');
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -40% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(s => observer.observe(s));
+
+    // Activate the first section by default
+    if (sections.length > 0) {
+      sections[0].classList.add('is-active');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE BEAR — What the audience said</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800;900&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:       #17b9a8;
+      --teal-dim:   rgba(0,169,170,0.12);
+      --teal-mid:   rgba(0,169,170,0.35);
+      --deep:       #0D0F0E;
+      --surface:    #161918;
+      --surface-2:  #1E2220;
+      --white:      #FFFFFF;
+      --muted:      #6B7470;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--deep);
+      color: var(--white);
+      font-family: 'Roboto', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      width: 100%;
+    }
+
+    /* ── Page header ── */
+
+    .page-header {
+      padding: 3.5rem 0 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .page-header .eyebrow {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.75rem;
+    }
+
+    .page-header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .page-header h1 .accent { color: var(--teal); }
+
+    .page-header .subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+      max-width: 52ch;
+      line-height: 1.6;
+    }
+
+    /* ── Deck layout ── */
+
+    .deck-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 2rem 3rem;
+      position: relative;
+    }
+
+    /*
+      Card sized to use most of the viewport height while staying portrait.
+      Max-height leaves room for reactions below; width follows the 3:4 ratio.
+    */
+    .deck-container {
+      position: relative;
+      /* 3:4 portrait — height drives, width follows */
+      height: min(68vh, 540px);
+      width: calc(min(68vh, 540px) * 0.75);
+      max-width: calc(100vw - 4rem);
+    }
+
+    /* ── Slip card ── */
+
+    .slip-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      will-change: transform;
+      transition: box-shadow 0.2s ease;
+      background: var(--surface-2);
+      box-shadow:
+        0 2px 8px rgba(0,0,0,0.5),
+        0 12px 48px rgba(0,0,0,0.65);
+    }
+
+    .slip-card:active { cursor: grabbing; }
+
+    .slip-card.is-top {
+      transform: rotate(0deg) !important;
+      z-index: 20;
+      box-shadow:
+        0 4px 16px rgba(0,0,0,0.5),
+        0 24px 64px rgba(0,0,0,0.8);
+    }
+
+    .slip-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+      pointer-events: none;
+      transform: scale(1.18);
+      transform-origin: center 35%;
+    }
+
+    .slip-card.fly-off-left {
+      transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.35s ease !important;
+      transform: translateX(-140vw) rotate(-28deg) !important;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .slip-card.fly-off-right {
+      transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.35s ease !important;
+      transform: translateX(140vw) rotate(28deg) !important;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .slip-card.snap-back {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+
+    /* ── Swipe indicators ── */
+    .swipe-indicator {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.1s ease;
+      border-radius: 4px;
+      padding: 0.3rem 0.8rem;
+    }
+
+    .swipe-indicator.left  { left: -110px;  color: #ff6b6b; border: 2px solid #ff6b6b; }
+    .swipe-indicator.right { right: -110px; color: var(--teal); border: 2px solid var(--teal); }
+
+    /* ── Below-deck UI ── */
+    .deck-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .deck-counter {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .deck-hint {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.75rem;
+      color: var(--muted);
+      animation: hintPulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .hint-arrows { color: var(--teal); }
+
+    /* ── Shuffle button ── */
+    .btn-reset {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: transparent;
+      border: 1px solid var(--teal-mid);
+      border-radius: 100px;
+      padding: 0.5rem 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      background: var(--teal-dim);
+      border-color: var(--teal);
+    }
+
+    /* ── Footer ── */
+    .page-footer {
+      padding: 2rem 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+
+    .page-footer p {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .page-footer strong { color: var(--teal); font-weight: 500; }
+
+    @media (max-width: 540px) {
+      .swipe-indicator { display: none; }
+      .deck-container {
+        height: min(60vh, 420px);
+        width: calc(min(60vh, 420px) * 0.75);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header class="page-header">
+      <p class="eyebrow">THE BEAR · Berlin · True Stories Told Live</p>
+      <h1>What the audience said<span class="accent">.</span></h1>
+      <p class="subtitle">Every show, one question. These are the answers — written by hand, on small slips of paper, in a room full of strangers.</p>
+    </header>
+  </div>
+
+  <div class="deck-section">
+
+    <div class="deck-container" id="deckContainer">
+      <!-- Cards + swipe indicators injected by JS -->
+    </div>
+
+    <div class="deck-done" id="deckDone">
+      <p class="done-label">That's the whole room.</p>
+      <p class="done-sub">Thanks for spending a moment in other people's stories.</p>
+    </div>
+
+    <div class="deck-meta" id="deckMeta">
+      <div class="deck-hint"><span class="hint-arrows">← →</span> drag to reveal</div>
+      <div class="deck-counter" id="deckCounter"></div>
+    </div>
+
+  </div>
+
+  <div class="wrap">
+    <footer class="page-footer">
+      <p><strong>THE BEAR</strong> · true stories told live · Berlin &amp; Hamburg</p>
+    </footer>
+  </div>
+
+  <button class="btn-reset" id="btnReset">↺ Again</button>
+
+  <script>
+    const CARDS = [
+      { id: 'slip-img-1',  alt: "He played guitar, wrote poems, climbed trees." },
+      { id: 'slip-img-2',  alt: "I quit my stable job to become a photographer." },
+      { id: 'slip-img-3',  alt: "My neighbour left a handwritten recipe card." },
+      { id: 'slip-img-4',  alt: "His eyes, like deep blue swimming pools." },
+      { id: 'slip-img-5',  alt: "My leg got trapped between the train and the platform." },
+      { id: 'slip-img-6',  alt: "Age 7, I had a recurring dream I could fly." },
+      { id: 'slip-img-7',  alt: "I bungee jumped off a bridge in Costa Rica." },
+      { id: 'slip-img-8',  alt: "In London, backwards down the stairs of a double-decker bus." },
+      { id: 'slip-img-9',  alt: "I hitchhiked from Milan to North Cape in Norway." },
+      { id: 'slip-img-10', alt: "Everyone told me moving to Berlin for a one-night stand was a horrible idea." },
+      { id: 'slip-img-11', alt: "I dated my landlady. Bad idea. But I paid no rent." },
+      { id: 'slip-img-12', alt: "I was on a Suzuki SV650 and fell off on the second ride." },
+    ];
+
+    const rotations = [-3.5, 2.8, -1.8, 4.2, -5.1, 2.1, -3.2, 3.8, -1.4, 5.0, -4.6, 1.7];
+    const total = CARDS.length;
+
+    const container = document.getElementById('deckContainer');
+    const deckDone  = document.getElementById('deckDone');
+    const deckMeta  = document.getElementById('deckMeta');
+    const counter   = document.getElementById('deckCounter');
+
+    let deck = [];
+
+    function buildDeck() {
+      container.innerHTML = '';
+      deck = [];
+
+      CARDS.forEach((data, i) => {
+        const card = document.createElement('div');
+        card.className = 'slip-card';
+        card.style.zIndex = i + 1;
+        card.style.transform = `rotate(${rotations[i % rotations.length]}deg)`;
+
+        const srcEl = document.getElementById(data.id);
+        const img = srcEl.cloneNode(false);
+        img.alt = data.alt;
+        img.draggable = false;
+        card.appendChild(img);
+        container.appendChild(card);
+        deck.push(card);
+      });
+
+      // Swipe indicators
+      const leftInd = document.createElement('div');
+      leftInd.className = 'swipe-indicator left';
+      leftInd.id = 'indLeft';
+      leftInd.textContent = 'NOPE';
+      container.appendChild(leftInd);
+
+      const rightInd = document.createElement('div');
+      rightInd.className = 'swipe-indicator right';
+      rightInd.id = 'indRight';
+      rightInd.textContent = 'NEXT';
+      container.appendChild(rightInd);
+
+      markTop();
+      updateCounter();
+      deckDone.classList.remove('visible');
+      deckMeta.style.display = 'flex';
+    }
+
+    function getTopCard() {
+      for (let i = deck.length - 1; i >= 0; i--) {
+        if (deck[i].parentNode) return deck[i];
+      }
+      return null;
+    }
+
+    function markTop() {
+      deck.forEach(c => c.classList.remove('is-top'));
+      const top = getTopCard();
+      if (top) top.classList.add('is-top');
+    }
+
+    function updateCounter() {
+      const remaining = deck.filter(c => c.parentNode).length;
+      if (remaining === 0) {
+        counter.textContent = '';
+        deckDone.classList.add('visible');
+        deckMeta.style.display = 'none';
+        return;
+      }
+      counter.textContent = `${total - remaining + 1} of ${total}`;
+    }
+
+    function dismissCard(card, direction) {
+      card.classList.remove('is-top', 'snap-back');
+      card.classList.add(direction === 'left' ? 'fly-off-left' : 'fly-off-right');
+      card.addEventListener('transitionend', () => {
+        card.remove();
+        markTop();
+        updateCounter();
+      }, { once: true });
+    }
+
+    // ── Drag / pointer ──
+    let isDragging = false, startX = 0, currentX = 0, activeCard = null, baseRotation = 0;
+
+    function getBaseRotation(card) {
+      const m = card.style.transform.match(/rotate\(([-\d.]+)deg\)/);
+      return m ? parseFloat(m[1]) : 0;
+    }
+
+    function onPointerDown(e) {
+      const top = getTopCard();
+      if (!top || (!top.contains(e.target) && e.target !== top)) return;
+      activeCard = top;
+      isDragging = true;
+      startX = currentX = e.clientX;
+      baseRotation = getBaseRotation(activeCard);
+      activeCard.classList.remove('snap-back');
+      activeCard.style.transition = 'none';
+      document.addEventListener('pointermove', onPointerMove);
+      document.addEventListener('pointerup', onPointerUp);
+    }
+
+    function onPointerMove(e) {
+      if (!isDragging || !activeCard) return;
+      currentX = e.clientX;
+      const dx = currentX - startX;
+      activeCard.style.transform = `translateX(${dx}px) rotate(${baseRotation + dx / 20}deg)`;
+      const indL = document.getElementById('indLeft');
+      const indR = document.getElementById('indRight');
+      const t = 50;
+      if (dx < -t) { indL.style.opacity = Math.min(1, (-dx - t) / 60); indR.style.opacity = 0; }
+      else if (dx > t) { indR.style.opacity = Math.min(1, (dx - t) / 60); indL.style.opacity = 0; }
+      else { indL.style.opacity = 0; indR.style.opacity = 0; }
+    }
+
+    function onPointerUp() {
+      if (!isDragging || !activeCard) return;
+      isDragging = false;
+      document.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('pointerup', onPointerUp);
+      const indL = document.getElementById('indLeft');
+      const indR = document.getElementById('indRight');
+      if (indL) indL.style.opacity = 0;
+      if (indR) indR.style.opacity = 0;
+      const dx = currentX - startX;
+      if (dx < -80) dismissCard(activeCard, 'left');
+      else if (dx > 80) dismissCard(activeCard, 'right');
+      else {
+        activeCard.classList.add('snap-back');
+        activeCard.style.transition = '';
+        activeCard.style.transform = `rotate(${baseRotation}deg)`;
+      }
+      activeCard = null;
+    }
+
+    container.addEventListener('pointerdown', onPointerDown);
+
+    // Touch
+    container.addEventListener('touchstart', e => {
+      const top = getTopCard();
+      if (!top) return;
+      activeCard = top; isDragging = true;
+      startX = currentX = e.touches[0].clientX;
+      baseRotation = getBaseRotation(activeCard);
+      activeCard.style.transition = 'none';
+    }, { passive: true });
+
+    container.addEventListener('touchmove', e => {
+      if (!isDragging || !activeCard) return;
+      e.preventDefault();
+      currentX = e.touches[0].clientX;
+      const dx = currentX - startX;
+      activeCard.style.transform = `translateX(${dx}px) rotate(${baseRotation + dx / 20}deg)`;
+      const indL = document.getElementById('indLeft');
+      const indR = document.getElementById('indRight');
+      const t = 50;
+      if (dx < -t && indL) indL.style.opacity = Math.min(1, (-dx - t) / 60);
+      else if (dx > t && indR) indR.style.opacity = Math.min(1, (dx - t) / 60);
+    }, { passive: false });
+
+    container.addEventListener('touchend', () => {
+      if (!isDragging || !activeCard) return;
+      isDragging = false;
+      const indL = document.getElementById('indLeft');
+      const indR = document.getElementById('indRight');
+      if (indL) indL.style.opacity = 0;
+      if (indR) indR.style.opacity = 0;
+      const dx = currentX - startX;
+      if (dx < -80) dismissCard(activeCard, 'left');
+      else if (dx > 80) dismissCard(activeCard, 'right');
+      else {
+        activeCard.classList.add('snap-back');
+        activeCard.style.transition = '';
+        activeCard.style.transform = `rotate(${baseRotation}deg)`;
+      }
+      activeCard = null;
+    });
+
+    document.addEventListener('keydown', e => {
+      const top = getTopCard();
+      if (!top) return;
+      if (e.key === 'ArrowLeft')  dismissCard(top, 'left');
+      if (e.key === 'ArrowRight') dismissCard(top, 'right');
+    });
+
+    document.getElementById('btnReset').addEventListener('click', buildDeck);
+
+    buildDeck();
+  </script>
+</body>
+</html>

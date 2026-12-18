@@ -919,6 +919,60 @@
     <p class="note">No image required — the typography carries the card. When photos are present, they're full-bleed with minimal overlay, never masked into a thumbnail box. The teal left-rule is the only decoration.</p>
   </section>
 
+  <!-- Audience Slips -->
+  <section class="section">
+    <div class="label">Audience Slips — the room writes back</div>
+
+    <p class="note" style="margin-bottom:var(--space-3);">Every show, a question on the night's theme lands on each seat. Volunteers collect them. The host reads one aloud — the person who wrote it wins a free ticket to next month's show. The slip is THE BEAR's most democratic ritual: it gives the audience something to do, something to win, and a reason to reflect on the theme before the stories begin.</p>
+
+    <!-- Slip card preview -->
+    <div style="margin-top:var(--space-3);display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.05);">
+
+      <!-- Physical slip mock -->
+      <div style="background:var(--surface);padding:var(--space-3);display:flex;flex-direction:column;gap:var(--space-2);position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;width:2px;height:100%;background:var(--teal);"></div>
+        <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.06em;color:var(--teal);">THE SLIP</div>
+        <div style="font-family:'Poppins',sans-serif;font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:800;line-height:1.1;letter-spacing:-0.02em;">Tonight's theme is<br><span style="-webkit-text-stroke:1px rgba(255,255,255,0.5);color:transparent;">PRESENT</span></div>
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.6;max-width:38ch;">What question does this theme bring up for you right now?</div>
+        <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:var(--space-2);margin-top:var(--space-1);">
+          <div style="font-size:0.72rem;color:var(--muted);letter-spacing:0.04em;margin-bottom:0.5rem;">Write your answer:</div>
+          <div style="border-bottom:1px solid rgba(255,255,255,0.12);height:1.8rem;"></div>
+          <div style="border-bottom:1px solid rgba(255,255,255,0.12);height:1.8rem;margin-top:0.75rem;"></div>
+        </div>
+        <div style="font-size:0.78rem;color:var(--muted);letter-spacing:0.04em;margin-top:var(--space-1);">Most memorable answer wins a free ticket to next month's show.</div>
+      </div>
+
+      <!-- How it works / web version -->
+      <div style="background:var(--deep);padding:var(--space-3);display:flex;flex-direction:column;gap:var(--space-2);">
+        <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.06em;color:var(--muted);">HOW IT WORKS</div>
+        <ol style="list-style:none;display:flex;flex-direction:column;gap:var(--space-2);counter-reset:slip-steps;">
+          <li style="display:grid;grid-template-columns:2rem 1fr;gap:0.75rem;align-items:start;">
+            <span style="font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:900;color:var(--teal);line-height:1;">01</span>
+            <span style="font-size:0.82rem;color:rgba(255,255,255,0.55);line-height:1.5;">A slip lands on your seat when you arrive. One question on tonight's theme.</span>
+          </li>
+          <li style="display:grid;grid-template-columns:2rem 1fr;gap:0.75rem;align-items:start;">
+            <span style="font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:900;color:var(--teal);line-height:1;">02</span>
+            <span style="font-size:0.82rem;color:rgba(255,255,255,0.55);line-height:1.5;">Write your answer. Keep it honest. No one is grading you.</span>
+          </li>
+          <li style="display:grid;grid-template-columns:2rem 1fr;gap:0.75rem;align-items:start;">
+            <span style="font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:900;color:var(--teal);line-height:1;">03</span>
+            <span style="font-size:0.82rem;color:rgba(255,255,255,0.55);line-height:1.5;">Volunteers collect them during the break. The host reads the most memorable one aloud.</span>
+          </li>
+          <li style="display:grid;grid-template-columns:2rem 1fr;gap:0.75rem;align-items:start;">
+            <span style="font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:900;color:var(--teal);line-height:1;">04</span>
+            <span style="font-size:0.82rem;color:rgba(255,255,255,0.55);line-height:1.5;">If it's yours: a free ticket to next month's show.</span>
+          </li>
+        </ol>
+      </div>
+
+    </div>
+
+    <div class="stefano-note" style="margin-top:var(--space-3);">
+      <div class="stefano-note-label">Design note</div>
+      <p>On screen: render the slip as an editorial card — Poppins display for the theme name, body copy in Roboto, teal left-rule, ruled write-in lines. The mechanic is simple enough to explain in four numbered steps. Never call it a "competition" or a "prize draw" — it's a moment of reflection that earns a gift. On print: white card, black ink, THE BEAR wordmark small at the bottom. The slip is part of the room's visual language: it should feel like it belongs on stage, not in a raffle jar.</p>
+    </div>
+  </section>
+
   <!-- Homepage Hero Preview -->
   <section class="section">
     <div class="label">Homepage hero — two-column, editorial layout</div>

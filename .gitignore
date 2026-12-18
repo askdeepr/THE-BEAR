@@ -17,6 +17,11 @@
 !PROCESS/Web/style-guide-4-human.html
 !PROCESS/Web/style-guide-5-stage.html
 
+# Audience slips pages (source + embedded)
+!PROCESS/Web/audience-slips-v1-editorial.html
+!PROCESS/Web/audience-slips-v2-stack.html
+!PROCESS/Web/audience-slips-v2-stack-embedded.html
+
 # To allow more later, add a line per file:   !my-script.py
 # For a whole folder, add two lines:          !folder/
 #                                             !folder/**
