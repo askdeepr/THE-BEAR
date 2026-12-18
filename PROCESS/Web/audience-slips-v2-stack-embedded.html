@@ -337,11 +337,20 @@
 
     let deck = [];
 
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
     function buildDeck() {
       container.innerHTML = '';
       deck = [];
 
-      CARDS.forEach((data, i) => {
+      shuffle(CARDS).forEach((data, i) => {
         const card = document.createElement('div');
         card.className = 'slip-card';
         card.style.zIndex = i + 1;
